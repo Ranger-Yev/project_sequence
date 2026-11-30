@@ -23,7 +23,6 @@ func _process(delta: float) -> void:
 		if Input.is_action_pressed("ui_right"):
 			cam_light.position.x += 100 * delta
 	
-	if camera_scene.visible: cam.make_current()
 	
 	if camera_scene.visible:
 		if cam_go_right:
@@ -49,9 +48,8 @@ func _process(delta: float) -> void:
 	
 	
 func _on_button_pressed() -> void:
-	$"../main_office".visible = true
 	$"../main_office/Camera2D".make_current()
-	camera_scene.visible = false
+	if camera_scene.visible: cam.make_current()
 	pass 
 
 

@@ -40,7 +40,6 @@ func _process(delta: float) -> void:
 	light.position = mouse_pos
 	
 	if lights_on:
-		print("helllo???")
 		if 99 > randi_range(0,100):
 			light.visible = true
 		else:
