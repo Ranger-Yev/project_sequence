@@ -24,10 +24,6 @@ func _process(delta: float) -> void:
 		if Input.is_action_pressed("ui_right"):
 			cam_light.position.x += 100 * delta
 	
-<<<<<<< HEAD
-	
-=======
->>>>>>> cc917d350d4b903db14c3ac657e046ba10bbcb3a
 	if camera_scene.visible:
 		if cam_go_right:
 			if cam_pause.time_left != 0:
@@ -52,14 +48,9 @@ func _process(delta: float) -> void:
 	
 	
 func _on_button_pressed() -> void:
-<<<<<<< HEAD
-	$"../main_office/Camera2D".make_current()
-	if camera_scene.visible: cam.make_current()
-	pass 
-=======
 	cam.enabled = false
 	office_cam.enabled = true
->>>>>>> cc917d350d4b903db14c3ac657e046ba10bbcb3a
+
 
 
 func _on_cam_1_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
