@@ -63,9 +63,11 @@ func _process(delta: float) -> void:
 	
 func _on_left_look_mouse_entered() -> void:
 	look_left = true
+	look_right = false
 
 func _on_right_look_mouse_entered() -> void:
 	look_right = true
+	look_left = false
 
 func _on_button_pressed() -> void:
 	open_cams.visible = true
