@@ -107,7 +107,7 @@ func set_data(new_data: float):
 
 func _on_x_button_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Left Click"):
-		#camera.enabled = false
+		camera.enabled = false
 		#print(main_office)
 		#print(main_office_cam)
-		main_office_cam.make_current()
+		main_office_cam.enabled = true

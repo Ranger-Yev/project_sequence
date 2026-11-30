@@ -29,7 +29,7 @@ position = Vector2(2831, 350)
 position = Vector2(1, -1)
 
 [node name="Open Cams" parent="." unique_id=351681203 instance=ExtResource("3_ehmcx")]
-position = Vector2(0, 850)
+position = Vector2(-12, 4384)
 
 [node name="Night Timer" type="Timer" parent="." unique_id=1779480743]
 wait_time = 180.0
