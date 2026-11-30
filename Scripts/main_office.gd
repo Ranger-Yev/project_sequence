@@ -15,8 +15,7 @@ var run_once = false
 var hacking_terminal
 var terminal_cam
 
-var look_right = false
-var look_left = false
+var look_sides = 0
 var mouse_pos
 var lights_on = false
 var door_closed = false
@@ -35,7 +34,6 @@ func _process(delta: float) -> void:
 		open_cams = parent.find_child("Open Cams")
 		hacking_terminal = parent.find_child("hacking_terminal")
 		terminal_cam = hacking_terminal.find_child("Camera2D")
-		
 		run_once = true
 		
 	mouse_pos = get_global_mouse_position()
@@ -47,23 +45,27 @@ func _process(delta: float) -> void:
 		else:
 			light.visible = false
 
-	if look_left and left_look.global_position.x > negative_x_limit.global_position.x + 5.0:
+	if look_sides == -1 and left_look.global_position.x > negative_x_limit.global_position.x + 5.0:
 		#print("Negative, ", left_look.global_position.x , " : Limit, ", negative_x_limit.global_position.x)
 		cam.position.x -= 500*delta
 		cam_button.global_position.x -= 500*delta
 		
-	if look_right and right_look.global_position.x < positive_x_limit.global_position.x - 60.0:
+	if look_sides == 1 and right_look.global_position.x < positive_x_limit.global_position.x - 60.0:
 		#print("Positive, ", right_look.global_position.x , " : Limit, ", positive_x_limit.global_position.x)
 		cam.position.x += 500*delta
 		cam_button.global_position.x += 500*delta
 	
 func _on_left_look_mouse_entered() -> void:
-	look_left = true
-	look_right = false
+	look_sides = -1
+
+func _on_left_look_mouse_exited() -> void:
+	look_sides = 0
 
 func _on_right_look_mouse_entered() -> void:
-	look_right = true
-	look_left = false
+	look_sides = 1
+
+func _on_right_look_mouse_exited() -> void:
+	look_sides = 0
 
 func _on_button_pressed() -> void:
 	open_cams.visible = true
@@ -87,4 +89,3 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 			layout3.frame = 1
 			door_closed = false
 			print(door_closed)
-		
