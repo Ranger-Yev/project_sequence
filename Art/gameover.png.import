@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0egf7bc026ey"
-path="res://.godot/imported/Elevator_P_Cam.png-3c9c709ce0429abe78fb40992acbc078.ctex"
+uid="uid://cpnjq1fsm4p0t"
+path="res://.godot/imported/gameover.png-f994d5523452e371db738b2c03f70b81.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/cams/Elevator_P_Cam.png"
-dest_files=["res://.godot/imported/Elevator_P_Cam.png-3c9c709ce0429abe78fb40992acbc078.ctex"]
+source_file="res://Art/gameover.png"
+dest_files=["res://.godot/imported/gameover.png-f994d5523452e371db738b2c03f70b81.ctex"]
 
 [params]
 

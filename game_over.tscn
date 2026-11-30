@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://xi5jlofh828r"]
+
+[ext_resource type="Script" uid="uid://cry6dlfgpfuug" path="res://game_over.gd" id="1_ccer4"]
+[ext_resource type="Texture2D" uid="uid://dt5ashb2i6kxc" path="res://Art/Big-background.png" id="1_yxx3c"]
+[ext_resource type="Texture2D" uid="uid://cpnjq1fsm4p0t" path="res://Art/gameover.png" id="2_ccer4"]
+
+[node name="GameOver" type="Node2D" unique_id=574797341]
+script = ExtResource("1_ccer4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1290012178]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=217812313]
+
+[node name="BigBackground" type="Sprite2D" parent="." unique_id=1029774849]
+modulate = Color(0.012617188, 0.012617188, 0.012617188, 1)
+position = Vector2(-4.5032182e-05, 1.1026859e-06)
+scale = Vector2(8.228571, 6.75)
+texture = ExtResource("1_yxx3c")
+
+[node name="Gameover" type="Sprite2D" parent="." unique_id=1972765]
+position = Vector2(2, -141)
+texture = ExtResource("2_ccer4")
+
+[node name="Label" type="Label" parent="." unique_id=215560283]
+offset_left = -538.0
+offset_top = 26.0
+offset_right = 540.0
+offset_bottom = 295.0
+theme_override_font_sizes/font_size = 20
+text = "Yo, do NOT die next time. I freaking hate my job."
+horizontal_alignment = 1

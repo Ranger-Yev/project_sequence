@@ -26,6 +26,10 @@ func _process(_delta: float) -> void:
 	
 	if !run_once:
 		run_once += 1
+	
+	if game_over:
+		hacking_terminal.queue_free()
+		
 
 func _on_threat_move_timer_timeout() -> void:
 	old_number = room_progress
@@ -55,6 +59,7 @@ func _on_threat_move_timer_timeout() -> void:
 		zero_at_your_door.visible = true
 		if randi_range(0,100) <= 10:
 			game_over = true
+		
 	
 	
 	
@@ -73,6 +78,8 @@ func _on_threat_move_timer_timeout() -> void:
 		if room_progress == 5:
 			zero_the_camera_threat.position = Vector2(6400,300)
 		if room_progress == 6:
+			
+			#send to gameover scene
 			pass
 	
 
