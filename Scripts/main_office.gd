@@ -18,21 +18,17 @@ var terminal_cam
 var look_right = false
 var look_left = false
 var mouse_pos
-var lights_on
-var lights_off
+var lights_on = false
 var door_closed = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("Right Click"): # moved from a function because why was this not in process?????
+	if Input.is_action_just_pressed("Right Click") and cam.is_current(): # moved from a function because why was this not in process?????
 		if lights_on:
 			light.visible = false
-			lights_off = true
 			lights_on = false
-		else:
-			light.visible = true
-			lights_on = true
-			lights_off = false
+			return
+		lights_on = true
 		
 	if !run_once and itself.get_parent() != null:
 		parent = itself.get_parent()
@@ -74,10 +70,12 @@ func _on_button_pressed() -> void:
 	itself.visible = false
 	hacking_terminal.visible = false
 
-func _on_button_area_mouse_entered() -> void:
+func _on_button_area_mouse_entered() -> void: # terminal cam
 	terminal_cam.enabled = true
 	cam.enabled = false
 	terminal_cam.make_current()
+	light.visible = false
+	lights_on = false
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Left Click"):
