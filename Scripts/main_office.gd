@@ -40,6 +40,7 @@ func _process(delta: float) -> void:
 	light.position = mouse_pos
 	
 	if lights_on:
+		print("helllo???")
 		if 99 > randi_range(0,100):
 			light.visible = true
 		else:
@@ -58,14 +59,18 @@ func _process(delta: float) -> void:
 func _on_left_look_mouse_entered() -> void:
 	look_sides = -1
 
+
 func _on_left_look_mouse_exited() -> void:
 	look_sides = 0
+
 
 func _on_right_look_mouse_entered() -> void:
 	look_sides = 1
 
+
 func _on_right_look_mouse_exited() -> void:
 	look_sides = 0
+
 
 func _on_button_pressed() -> void:
 	open_cams.visible = true
@@ -75,7 +80,6 @@ func _on_button_pressed() -> void:
 func _on_button_area_mouse_entered() -> void: # terminal cam
 	terminal_cam.enabled = true
 	cam.enabled = false
-	terminal_cam.make_current()
 	light.visible = false
 	lights_on = false
 

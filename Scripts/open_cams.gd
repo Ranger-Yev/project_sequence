@@ -9,7 +9,7 @@ var cam_size_number = 1152
 @onready var cam_pause = $"Cam pawse x3"
 @onready var cam = $Camera2D
 @onready var cam_selector = $Camera2D/CamsSelector
-
+@onready var camera_scene = $"."
 @onready var zero = $"0"
 
 
@@ -23,33 +23,35 @@ func _process(delta: float) -> void:
 		if Input.is_action_pressed("ui_right"):
 			cam_light.position.x += 100 * delta
 	
-	if $".".visible: cam.make_current()
+	if camera_scene.visible: cam.make_current()
 	
-	if cam_go_right:
-		if cam_pause.time_left != 0:
-			return
-		if cam.position.x >= actual_current_camera + 32:
-			cam_go_left = true
-			cam_go_right = false
-			cam_pause.start()
-		cam.position.x += 50*delta
-		
-	if cam_go_left:
-		if cam_pause.time_left != 0:
-			return
-		if cam.position.x <= actual_current_camera - 96:
-			cam_go_right = true
-			cam_go_left = false
-			cam_pause.start()
-		cam.position.x -= 50*delta
-		
+	if camera_scene.visible:
+		if cam_go_right:
+			if cam_pause.time_left != 0:
+				return
+			if cam.position.x >= actual_current_camera + 32:
+				cam_go_left = true
+				cam_go_right = false
+				cam_pause.start()
+			cam.position.x += 50*delta
+			
+		if cam_go_left:
+			if cam_pause.time_left != 0:
+				return
+			if cam.position.x <= actual_current_camera - 96:
+				cam_go_right = true
+				cam_go_left = false
+				cam_pause.start()
+			cam.position.x -= 50*delta
 	
 	
-
-
+	
+	
+	
 func _on_button_pressed() -> void:
 	$"../main_office".visible = true
-	$".".visible = false
+	$"../main_office/Camera2D".make_current()
+	camera_scene.visible = false
 	pass 
 
 
