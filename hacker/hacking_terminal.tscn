@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://3s8a08m061dt" path="res://Scripts/camera_2d.gd" id="3_hg6ib"]
 [ext_resource type="Texture2D" uid="uid://dfjeeeu45xv0h" path="res://Art/haxor_terminal.png" id="4_lymhn"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s37yc"]
+size = Vector2(7, 7)
+
 [node name="Hacking_Terminal" type="Node2D" unique_id=1315691073]
 script = ExtResource("1_sbmf2")
 
@@ -28,5 +31,13 @@ position = Vector2(-320, -170)
 [node name="test_switcher" type="Timer" parent="." unique_id=1778076617]
 wait_time = 2.0
 
+[node name="x_button" type="Area2D" parent="." unique_id=1815895619]
+position = Vector2(-320, -180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="x_button" unique_id=232050764]
+position = Vector2(4.5, 4.5)
+shape = SubResource("RectangleShape2D_s37yc")
+
 [connection signal="timeout" from="hacker_spawn_timer" to="." method="_on_hacker_spawn_timer_timeout"]
 [connection signal="timeout" from="test_switcher" to="." method="_on_test_switcher_timeout"]
+[connection signal="input_event" from="x_button" to="." method="_on_x_button_input_event"]

@@ -11,6 +11,9 @@ var hacker_scene: PackedScene = preload("res://hacker/hacker.tscn")
 @onready var text_engine = $text_engine
 @onready var camera = $Camera2D
 @onready var start_position = $start_of_terminal.position + Vector2(0,5)
+@onready var parent = itself.get_parent()
+@onready var main_office = parent.find_child("main_office")
+@onready var main_office_cam = main_office.find_child("Camera2D")
 var color =  Color(1.0, 0.718, 0.0, 1.0)
 var ter_std_interface = "yevhenii@yevhenii-B550-EAGLE-WIFI6:~$ " # terminal standard interface
 var ter_hack_det = "hackerAlarm -> NEW BREACH DETECTED&" # terminal hacker detected
@@ -23,25 +26,11 @@ var num_of_hackers = 0
 var has_hacker = false
 var hacker_alarm_color = Color(0.693, 0.027, 0.085, 1.0)
 
-var run_once = false
-var parent
-var main_office
-var main_office_cam
-var test
 #@onready var test_phase_timer = $test_switcher
 #var test_string = "guest@tinkle-tboard-t415e-wifi1:~$ hackerAlarm -> NEW BREACH DETECTED&guest@tinkle-tboard-t415e-wifi1:~$ hackerAlarm -> found x intruders!!!&"
 #var test_phase = 0
 
 func _process(_delta: float) -> void:
-	if !run_once and itself.parent != null:
-		test = $"./../main_office/Camera2D"
-		parent = itself.get_parent()
-		if parent.name == "Game_Big":
-			main_office = parent.find("main_office")
-			main_office_cam = main_office.find("Camera2D")
-		run_once = true
-		print(test.name)
-	
 	#print(hackers.get_child_count() < 4)
 	#print(data)
 	text_engine.clear_all_loaded()
@@ -69,7 +58,6 @@ func _process(_delta: float) -> void:
 		
 	if Input.is_action_just_pressed("S"):
 		hackers.get_children()[0].set_num_hackers(hackers.get_children()[0].get_num_hackers() - 1)
-
 
 func text_hide_unhide(): # might be a bad name, not sure what else to call it though
 	var is_letters_vis = text_engine.get_visibility()
@@ -117,10 +105,9 @@ func set_data(new_data: float):
 		#test_string = 'Secondary test string'
 		#test_phase = 0
 
-
-func _on_xbutton_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+func _on_x_button_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Left Click"):
-		camera.enabled = false
-		main_office_cam.enabled = true
+		#camera.enabled = false
+		#print(main_office)
+		#print(main_office_cam)
 		main_office_cam.make_current()
-	pass # Replace with function body.
