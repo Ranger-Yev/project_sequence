@@ -8,12 +8,13 @@ extends Node2D
 @onready var positive_x_limit = $positive_x_limit
 @onready var left_look = $"Camera2D/Left_Look" 
 @onready var right_look = $"Camera2D/Right_Look" 
+@onready var parent = itself.get_parent()
+@onready var open_cams = parent.find_child("Open Cams")
+@onready var open_cams_cam = open_cams.find_child("Camera2D")
+@onready var hacking_terminal = parent.find_child("hacking_terminal")
+@onready var terminal_cam = hacking_terminal.find_child("Camera2D")
 
-var parent
-var open_cams
-var run_once = false
-var hacking_terminal
-var terminal_cam
+
 
 var look_sides = 0
 var mouse_pos
@@ -29,18 +30,10 @@ func _process(delta: float) -> void:
 			return
 		lights_on = true
 		
-	if !run_once and itself.get_parent() != null:
-		parent = itself.get_parent()
-		open_cams = parent.find_child("Open Cams")
-		hacking_terminal = parent.find_child("hacking_terminal")
-		terminal_cam = hacking_terminal.find_child("Camera2D")
-		run_once = true
-		
 	mouse_pos = get_global_mouse_position()
 	light.position = mouse_pos
 	
 	if lights_on:
-		print("helllo???")
 		if 99 > randi_range(0,100):
 			light.visible = true
 		else:
@@ -59,23 +52,20 @@ func _process(delta: float) -> void:
 func _on_left_look_mouse_entered() -> void:
 	look_sides = -1
 
-
 func _on_left_look_mouse_exited() -> void:
 	look_sides = 0
-
 
 func _on_right_look_mouse_entered() -> void:
 	look_sides = 1
 
-
 func _on_right_look_mouse_exited() -> void:
 	look_sides = 0
 
-
 func _on_button_pressed() -> void:
-	open_cams.visible = true
-	itself.visible = false
-	hacking_terminal.visible = false
+	cam.enabled = false
+	open_cams_cam.enabled = true
+	light.visible = false
+	lights_on = false
 
 func _on_button_area_mouse_entered() -> void: # terminal cam
 	terminal_cam.enabled = true
