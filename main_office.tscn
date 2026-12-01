@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://6vwwvp1i3p1b" path="res://Art/Cam-button.png" id="3_2xuvg"]
 [ext_resource type="Texture2D" uid="uid://8vl65jtcyp70" path="res://Art/BigDustyparticle.png" id="5_piejo"]
 [ext_resource type="Texture2D" uid="uid://bvl3tt2360uwo" path="res://Art/Evil_one.png" id="7_iqa4g"]
+[ext_resource type="Texture2D" uid="uid://c764rh45b7bx3" path="res://Art/Lieghtbulb.png" id="8_ea6qv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yr2uf"]
 size = Vector2(184, 392)
@@ -141,6 +142,14 @@ shape = SubResource("RectangleShape2D_42brd")
 
 [node name="camera_center" type="Marker2D" parent="Camera2D" unique_id=16312020]
 position = Vector2(384, 324)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=909470180]
+position = Vector2(597, 123)
+texture = ExtResource("8_ea6qv")
+hframes = 4
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="Sprite2D" unique_id=1645720319]
+energy = 500.0
 
 [connection signal="timeout" from="Marker2D/Timer" to="Marker2D" method="_on_timer_timeout"]
 [connection signal="input_event" from="Doorswitch/Area2D" to="." method="_on_area_2d_input_event"]
