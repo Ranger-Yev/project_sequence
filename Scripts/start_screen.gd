@@ -63,9 +63,9 @@ func _process(_delta: float) -> void:
 
 func _instructonmodulator(_delta):
 	if scary_bro.visible != true:
-		modulate_num += .25
+		modulate_num += 100*_delta
 		if modulate_num >= 10:
-			if instructions.modulate.r <= -1:
+			if instructions.modulate.r <= -.1:
 				get_tree().change_scene_to_file("res://game_big.tscn")
 			instructions.modulate -= Color(.1,.1,.1,0)
 			print(instructions.modulate)
