@@ -69,6 +69,7 @@ func _process(_delta: float) -> void:
 		mg_kh_or_gd = true
 	if Input.is_action_just_pressed("Right"):
 		mg_kh_or_gd = false
+		
 func mg_visual_select_code_cleaner(): # makes the code in process func look cleaner. That's it.
 	mg_kill_hackers = ""
 	mg_get_data = ""
