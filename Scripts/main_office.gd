@@ -14,8 +14,6 @@ extends Node2D
 @onready var hacking_terminal = parent.find_child("hacking_terminal")
 @onready var terminal_cam = hacking_terminal.find_child("Camera2D")
 
-
-
 var look_sides = 0
 var mouse_pos
 var lights_on = false
@@ -49,7 +47,6 @@ func _process(delta: float) -> void:
 		#print("Positive, ", right_look.global_position.x , " : Limit, ", positive_x_limit.global_position.x)
 		cam.position.x += 500*delta
 		cam_button.global_position.x += 500*delta
-
 	
 func _on_left_look_mouse_entered() -> void:
 	look_sides = -1
