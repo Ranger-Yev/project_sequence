@@ -86,7 +86,7 @@ rotation = 3.1415927
 size_flags_horizontal = 4
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=557360470]
-position = Vector2(578, 316)
+position = Vector2(603.00006, 324)
 scale = Vector2(0.41550004, 0.3955)
 energy = 300.0
 texture = SubResource("GradientTexture2D_42brd")
