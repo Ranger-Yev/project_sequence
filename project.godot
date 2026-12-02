@@ -13,7 +13,7 @@ config_version=5
 config/name="FNAT"
 run/main_scene="uid://b1cxtwytoygjj"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://Art/icon.svg"
+config/icon="res://Art/z_other/icon.svg"
 
 [display]
 

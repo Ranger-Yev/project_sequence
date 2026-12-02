@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vh743phd05rd"]
 
 [ext_resource type="Script" uid="uid://tbpfjgyq45e7" path="res://z_capture_data_minigames/fishing_minigame/Scripts/data_fish.gd" id="1_et3mf"]
-[ext_resource type="Texture2D" uid="uid://cul8kjp32rhnw" path="res://Art/icon.svg" id="2_36mft"]
+[ext_resource type="Texture2D" uid="uid://cul8kjp32rhnw" path="res://Art/z_other/icon.svg" id="2_36mft"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5lc62"]
 size = Vector2(27, 15)

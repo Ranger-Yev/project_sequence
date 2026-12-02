@@ -57,7 +57,7 @@ func _process(_delta: float) -> void:
 	
 	
 	if instructions.visible:
-		if Input.is_action_just_pressed("Left Click"):
+		if Input.is_action_just_pressed("Left Click") or Input.is_action_just_pressed("Left Click"):
 			scary_bro.visible = false
 		_instructonmodulator(_delta)
 
@@ -70,7 +70,6 @@ func _instructonmodulator(_delta):
 			instructions.modulate -= Color(.1,.1,.1,0)
 			print(instructions.modulate)
 			modulate_num = 0
-		pass
 
 func _on_special_timer_timeout() -> void: # Sprite static effect normal if 90 is greater than a random number from 1 to 100. Specal frame otherwise
 	if randf_range(1,100) >= 90:

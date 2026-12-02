@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt5ashb2i6kxc"
-path="res://.godot/imported/Big-background.png-8224cc3f0bf668af5924db50af3febb8.ctex"
+uid="uid://bwvle7wx5m18l"
+path="res://.godot/imported/goobguy.png-fa783fa17789e3b26e59a6335c505135.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Big-background.png"
-dest_files=["res://.godot/imported/Big-background.png-8224cc3f0bf668af5924db50af3febb8.ctex"]
+source_file="res://Art/z_other/goobguy.png"
+dest_files=["res://.godot/imported/goobguy.png-fa783fa17789e3b26e59a6335c505135.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmhgwdla5g0h1"
-path="res://.godot/imported/layout1.png-30b36048de1a18e0e1b8951c5880c0f5.ctex"
+uid="uid://g5tsgtlaoly1"
+path="res://.godot/imported/cams_selector.png-c0bde96d9b6cade7e25822e28ff13568.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/layout1.png"
-dest_files=["res://.godot/imported/layout1.png-30b36048de1a18e0e1b8951c5880c0f5.ctex"]
+source_file="res://Art/ui_elements/cams_selector.png"
+dest_files=["res://.godot/imported/cams_selector.png-c0bde96d9b6cade7e25822e28ff13568.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btvcehrge1x07"
-path="res://.godot/imported/map.png-0ad055f78e25db2ac3f855c65510d3eb.ctex"
+uid="uid://jb0tljy14eu8"
+path="res://.godot/imported/Doorswitch.png-668ee84f53b4462e6f87fab3c5afa199.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/map.png"
-dest_files=["res://.godot/imported/map.png-0ad055f78e25db2ac3f855c65510d3eb.ctex"]
+source_file="res://Art/ui_elements/Doorswitch.png"
+dest_files=["res://.godot/imported/Doorswitch.png-668ee84f53b4462e6f87fab3c5afa199.ctex"]
 
 [params]
 

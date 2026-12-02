@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://srjifrek423w"
-path="res://.godot/imported/Clock.png-8f2ce33570c3b778df0dd43c21b9a77a.ctex"
+uid="uid://dfjeeeu45xv0h"
+path="res://.godot/imported/haxor_terminal.png-980114b214db0e6c3d88b1bc93296a00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Clock.png"
-dest_files=["res://.godot/imported/Clock.png-8f2ce33570c3b778df0dd43c21b9a77a.ctex"]
+source_file="res://Art/ui_elements/haxor_terminal.png"
+dest_files=["res://.godot/imported/haxor_terminal.png-980114b214db0e6c3d88b1bc93296a00.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccuuuah3cvqhc"
-path="res://.godot/imported/layout3.png-8f7f34a11d5e9f4e2df7b757ed2edc0c.ctex"
+uid="uid://dmp7lcwm2lfd1"
+path="res://.godot/imported/Spooky.png-0272e7eb49520de409ba89c90f1b3aad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/layout3.png"
-dest_files=["res://.godot/imported/layout3.png-8f7f34a11d5e9f4e2df7b757ed2edc0c.ctex"]
+source_file="res://Art/z_other/Spooky.png"
+dest_files=["res://.godot/imported/Spooky.png-0272e7eb49520de409ba89c90f1b3aad.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwvle7wx5m18l"
-path="res://.godot/imported/goobguy.png-e96449ba38c50a85376e9bc3b30a3a72.ctex"
+uid="uid://bvl3tt2360uwo"
+path="res://.godot/imported/Evil_one.png-f203a6184ad971921f763fa280d16556.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/goobguy.png"
-dest_files=["res://.godot/imported/goobguy.png-e96449ba38c50a85376e9bc3b30a3a72.ctex"]
+source_file="res://Art/z_other/Evil_one.png"
+dest_files=["res://.godot/imported/Evil_one.png-f203a6184ad971921f763fa280d16556.ctex"]
 
 [params]
 

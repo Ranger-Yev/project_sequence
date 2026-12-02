@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfjeeeu45xv0h"
-path="res://.godot/imported/haxor_terminal.png-e6582db9f1d1df19af43d70a719da4cf.ctex"
+uid="uid://doc1uwjdp8v3a"
+path="res://.godot/imported/Sprite-0001.png-0c82349575265db4bef036431de3e8a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/haxor_terminal.png"
-dest_files=["res://.godot/imported/haxor_terminal.png-e6582db9f1d1df19af43d70a719da4cf.ctex"]
+source_file="res://Art/z_other/Sprite-0001.png"
+dest_files=["res://.godot/imported/Sprite-0001.png-0c82349575265db4bef036431de3e8a1.ctex"]
 
 [params]
 

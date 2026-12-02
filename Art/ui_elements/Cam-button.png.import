@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvl3tt2360uwo"
-path="res://.godot/imported/Evil_one.png-5766b86c4b6859c1da18eff054fd2aa7.ctex"
+uid="uid://6vwwvp1i3p1b"
+path="res://.godot/imported/Cam-button.png-f825e31234597052e78d5986526739e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Evil_one.png"
-dest_files=["res://.godot/imported/Evil_one.png-5766b86c4b6859c1da18eff054fd2aa7.ctex"]
+source_file="res://Art/ui_elements/Cam-button.png"
+dest_files=["res://.godot/imported/Cam-button.png-f825e31234597052e78d5986526739e6.ctex"]
 
 [params]
 

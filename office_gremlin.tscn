@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bieictq7unk00"]
 
 [ext_resource type="Script" uid="uid://cq3motex1on0v" path="res://office_gremlin.gd" id="1_mo5kn"]
-[ext_resource type="Texture2D" uid="uid://bwvle7wx5m18l" path="res://Art/goobguy.png" id="2_as2mp"]
+[ext_resource type="Texture2D" uid="uid://bwvle7wx5m18l" path="res://Art/z_other/goobguy.png" id="2_as2mp"]
 
 [sub_resource type="Animation" id="Animation_mo5kn"]
 resource_name = "Gremlin1"
