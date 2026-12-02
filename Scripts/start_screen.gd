@@ -19,7 +19,7 @@ func _ready() -> void:
 	icon.position = m1.position
 
 func _process(_delta: float) -> void:
-	if (instructions.visible == true and Input.is_action_just_pressed("ui_accept")) or Input.is_action_just_pressed("Left Click"):
+	if Input.is_action_just_pressed("Left Click"):
 		scary_bro.visible = false
 	# Up
 	if Input.is_action_just_pressed("ui_down"):
@@ -72,7 +72,7 @@ func _process(_delta: float) -> void:
 	if camera_d.enabled:
 		if Input.is_action_just_pressed("Left Click"):
 			pass
-	_instructonmodulator(_delta)
+		_instructonmodulator(_delta)
 
 func _instructonmodulator(delta): #transitioning scenes with (STYLE!!) over here
 	if scary_bro.visible != true:

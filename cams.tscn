@@ -6,11 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://g5tsgtlaoly1" path="res://Art/ui_elements/cams_selector.png" id="3_80hud"]
 [ext_resource type="Texture2D" uid="uid://b1rijxoyqa46x" path="res://Art/cams/HoA_Cam.png" id="4_0kbmt"]
 [ext_resource type="Texture2D" uid="uid://tqpt7yra350u" path="res://Art/cams/HoP_Cam.png" id="5_hdvee"]
-[ext_resource type="Texture2D" uid="uid://crkr1egyoc73m" path="res://Art/cams/prod_cam.png" id="6_co2ng"]
-[ext_resource type="Texture2D" uid="uid://b8hp1haujlpuu" path="res://Art/cams/records_cam.png" id="7_yfh2k"]
-[ext_resource type="Texture2D" uid="uid://be6ni3j3lnnlh" path="res://Art/cams/storage_cam.png" id="8_rukh5"]
+[ext_resource type="Texture2D" uid="uid://crkr1egyoc73m" path="res://Art/cams/Prod_Cam.png" id="6_co2ng"]
+[ext_resource type="Texture2D" uid="uid://b8hp1haujlpuu" path="res://Art/cams/Records_Cam.png" id="7_yfh2k"]
+[ext_resource type="Texture2D" uid="uid://be6ni3j3lnnlh" path="res://Art/cams/Storage_Cam.png" id="8_rukh5"]
 [ext_resource type="Texture2D" uid="uid://6vwwvp1i3p1b" path="res://Art/ui_elements/Cam-button.png" id="9_0kbmt"]
 [ext_resource type="Texture2D" uid="uid://bvl3tt2360uwo" path="res://Art/z_other/Evil_one.png" id="11_hdvee"]
+[ext_resource type="Texture2D" uid="uid://cccbkm0qsjrru" path="res://Art/cams/admin_cam.png" id="12_3vh7m"]
+[ext_resource type="Texture2D" uid="uid://io70vummmsdm" path="res://Art/cams/collapsed_lab_cam.png" id="13_m11gb"]
+[ext_resource type="Texture2D" uid="uid://cyuco0tkemqnj" path="res://Art/cams/inside_outside_door.png" id="14_d654q"]
+[ext_resource type="Texture2D" uid="uid://dpprqe6m1gfon" path="res://Art/cams/lobby_cam.png" id="15_vhund"]
+[ext_resource type="Texture2D" uid="uid://dd1nnw7lco0e8" path="res://Art/cams/outside_cam.png" id="16_7o50l"]
 
 [sub_resource type="Gradient" id="Gradient_ia7or"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -31,7 +36,7 @@ script = ExtResource("1_43drd")
 
 [node name="BigBackground" type="Sprite2D" parent="." unique_id=175665718]
 modulate = Color(0.011764706, 0.011764706, 0.011764706, 1)
-position = Vector2(9636, 300.75)
+position = Vector2(9556, 332)
 scale = Vector2(156.1875, 10.144532)
 texture = ExtResource("2_0kbmt")
 
@@ -59,6 +64,26 @@ texture = ExtResource("7_yfh2k")
 [node name="Cam6" type="Sprite2D" parent="." unique_id=1086232391]
 position = Vector2(6337, 324)
 texture = ExtResource("8_rukh5")
+
+[node name="Cam7" type="Sprite2D" parent="." unique_id=473144438]
+position = Vector2(7489, 324)
+texture = ExtResource("12_3vh7m")
+
+[node name="Cam8" type="Sprite2D" parent="." unique_id=1849545886]
+position = Vector2(8641, 324)
+texture = ExtResource("13_m11gb")
+
+[node name="Cam9" type="Sprite2D" parent="." unique_id=414373737]
+position = Vector2(9793, 316)
+texture = ExtResource("14_d654q")
+
+[node name="Cam10" type="Sprite2D" parent="." unique_id=270227748]
+position = Vector2(10945, 319)
+texture = ExtResource("15_vhund")
+
+[node name="Cam11" type="Sprite2D" parent="." unique_id=1929047293]
+position = Vector2(12097, 321)
+texture = ExtResource("16_7o50l")
 
 [node name="Cam pawse x3" type="Timer" parent="." unique_id=655446485]
 wait_time = 2.0
@@ -231,7 +256,7 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_42brd")
 
 [node name="0" type="Sprite2D" parent="." unique_id=881348212]
-position = Vector2(600, 400)
+position = Vector2(604, 324)
 texture = ExtResource("11_hdvee")
 
 [connection signal="pressed" from="Camera2D/Button" to="." method="_on_button_pressed"]

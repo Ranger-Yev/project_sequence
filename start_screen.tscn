@@ -105,7 +105,6 @@ position = Vector2(728.00006, 1196)
 enabled = false
 
 [node name="BigBackground" type="Sprite2D" parent="Directions" unique_id=1214114605]
-visible = false
 position = Vector2(-6, 14)
 scale = Vector2(9.450001, 7.4635434)
 texture = ExtResource("5_cdgt5")

@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 		run_once += 1
 	
 	if game_over:
-		hacking_terminal.queue_free()
+		get_tree().change_scene_to_file("res://game_over.tscn")
 		
 
 func _on_threat_move_timer_timeout() -> void:
@@ -56,14 +56,34 @@ func _on_threat_move_timer_timeout() -> void:
 		if randi_range(0,100) <= 10:
 			room_progress = 7
 	if room_progress == 7:
-		zero_at_your_door.visible = true
+		if randi_range(0,100) <= 10:
+			room_progress = 8
+	if room_progress == 8:
+		if randi_range(0,100) <= 10:
+			room_progress = 9
+	if room_progress == 9:
+		if randi_range(0,100) <= 10:
+			room_progress = 10
+	if room_progress == 10:
+		if randi_range(0,100) <= 10:
+			room_progress = 11
+	if room_progress == 11:
+		if randi_range(0,100) <= 10:
+			room_progress = 12
+	if room_progress == 12:
+		if randi_range(0,100) <= 10:
+			room_progress = 13
+	if room_progress == 13:
+		if randi_range(0,100) <= 10:
+			room_progress = 14
+	if room_progress == 14:
+		if randi_range(0,100) <= 10:
+			room_progress = 15
+			zero_at_your_door.visible = true
+	if room_progress == 15:
 		if randi_range(0,100) <= 10:
 			game_over = true
-		
-	
-	
-	
-	
+
 	if room_progress != old_number:
 		if room_progress == 0:
 			zero_the_camera_threat.position = Vector2(600,400)
@@ -78,22 +98,26 @@ func _on_threat_move_timer_timeout() -> void:
 		if room_progress == 5:
 			zero_the_camera_threat.position = Vector2(6400,300)
 		if room_progress == 6:
-			
-			#send to gameover scene
-			pass
-	
-
-	
-	pass
-
-
-#
-#
-#
-#
-#
-#
-	
+			zero_the_camera_threat.position = Vector2(6500,120)
+		if room_progress == 7:
+			zero_the_camera_threat.position = Vector2(6700,230)
+		if room_progress == 8:
+			zero_the_camera_threat.position = Vector2(6900,300)
+		if room_progress == 9:
+			zero_the_camera_threat.position = Vector2(7000,550)
+		if room_progress == 10:
+			zero_the_camera_threat.position = Vector2(7150,300)
+		if room_progress == 11:
+			zero_the_camera_threat.position = Vector2(7300,150)
+		if room_progress == 12:
+			zero_the_camera_threat.position = Vector2(7500,200)
+		if room_progress == 13:
+			zero_the_camera_threat.position = Vector2(7650,400)
+		if room_progress == 14:
+			zero_the_camera_threat.position = Vector2(7800,200)
+		if room_progress == 15:
+			pass # Zero Gonna Slime You
+				#send to gameover scene
 func round_to_dec(num, digit: int):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
 	
