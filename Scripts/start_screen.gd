@@ -16,8 +16,7 @@ var modulate_num = 0
 func _ready() -> void:
 	icon.position = m1.position
 func _process(_delta: float) -> void:
-	if (instructions.visible == true and Input.is_action_just_pressed("ui_accept")) or Input.is_action_just_pressed("Left Click"):
-		scary_bro.visible = false
+
 	# Up
 	if Input.is_action_just_pressed("ui_down"):
 		if icon.position == m1.position:
@@ -56,9 +55,8 @@ func _process(_delta: float) -> void:
 	if static_effect.global_position.y > 125:
 		static_effect.global_position.y = 0
 		
-	
-	
-
+	if instructions.visible == true and Input.is_action_just_pressed("Left Click"):
+		scary_bro.visible = false
 	_instructonmodulator(_delta)
 
 func _instructonmodulator(_delta):
@@ -68,7 +66,7 @@ func _instructonmodulator(_delta):
 			if instructions.modulate.r <= -.1:
 				get_tree().change_scene_to_file("res://game_big.tscn")
 			instructions.modulate -= Color(.1,.1,.1,0)
-			print(instructions.modulate)
+			#print(instructions.modulate)
 			modulate_num = 0
 
 func _on_special_timer_timeout() -> void: # Sprite static effect normal if 90 is greater than a random number from 1 to 100. Specal frame otherwise

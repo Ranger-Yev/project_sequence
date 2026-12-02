@@ -19,6 +19,10 @@ var ter_std_interface = "yevhenii@yevhenii-B550-EAGLE-WIFI6:~$ " # terminal stan
 var ter_hack_det = "hackerAlarm -> NEW BREACH DETECTED&" # terminal hacker detected
 var ter_rep_hack_str_list = ["hackerAlarm -> found ", " intruders!!!&"] # terminal report for hackers string
 var ter_rep_data_str_list = ["dataReport -> currently ", " data left.&"] # terminal report for data string
+var ter_mini_game_choice_instruction = ["&'left' or 'a' for anti-hacker mode        | ", "&'right' or 'd' for data recollection mode | "] # instructions for choosing to get data vs delete hackers
+var mg_kh_or_gd = true # mini game choice - kill hackers or get data: true == kh, false == gd
+var mg_kill_hackers = "" # get data vs kill hackers
+var mg_get_data = "" # get data vs kill hackers 
 var ter_out = "" # output to terminal
 
 var data = 100.0
@@ -31,12 +35,15 @@ var hacker_alarm_color = Color(0.693, 0.027, 0.085, 1.0)
 #var test_phase = 0
 
 func _process(_delta: float) -> void:
+	mg_visual_select_code_cleaner()
+	
 	#print(hackers.get_child_count() < 4)
 	#print(data)
 	text_engine.clear_all_loaded()
 	#spawn_let(font, string to generate, size (0.0625 is 6x6, 1 is 96x96), start position, color)
 	ter_out = ter_std_interface + ter_rep_hack_str_list[0] + str(num_of_hackers) + ter_rep_hack_str_list[1]
 	ter_out += ter_std_interface + ter_rep_data_str_list[0] + str(data) + ter_rep_data_str_list[1]
+	ter_out += ter_std_interface + ter_mini_game_choice_instruction[0] + mg_kill_hackers + ter_mini_game_choice_instruction[1] + mg_get_data
 	#print(str(hackers.get_child_count()))
 	text_engine.spawn_let(1, ter_out, 0.0625, start_position, color)
 	
@@ -58,6 +65,17 @@ func _process(_delta: float) -> void:
 		
 	if Input.is_action_just_pressed("S"):
 		hackers.get_children()[0].set_num_hackers(hackers.get_children()[0].get_num_hackers() - 1)
+	if Input.is_action_just_pressed("Left"):
+		mg_kh_or_gd = true
+	if Input.is_action_just_pressed("Right"):
+		mg_kh_or_gd = false
+func mg_visual_select_code_cleaner(): # makes the code in process func look cleaner. That's it.
+	mg_kill_hackers = ""
+	mg_get_data = ""
+	if mg_kh_or_gd:
+		mg_kill_hackers = "<"
+	else:
+		mg_get_data = "<"
 
 func text_hide_unhide(): # might be a bad name, not sure what else to call it though
 	var is_letters_vis = text_engine.get_visibility()
