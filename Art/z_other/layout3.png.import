@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6vwwvp1i3p1b"
-path="res://.godot/imported/Cam-button.png-50b1a5e6183838377ebe15dd756031d6.ctex"
+uid="uid://ccuuuah3cvqhc"
+path="res://.godot/imported/layout3.png-fe54cf53acf07f78e02f7912caed9c70.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Cam-button.png"
-dest_files=["res://.godot/imported/Cam-button.png-50b1a5e6183838377ebe15dd756031d6.ctex"]
+source_file="res://Art/z_other/layout3.png"
+dest_files=["res://.godot/imported/layout3.png-fe54cf53acf07f78e02f7912caed9c70.ctex"]
 
 [params]
 

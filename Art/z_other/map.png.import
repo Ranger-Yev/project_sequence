@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmlo7igwss3f2"
-path="res://.godot/imported/Dusty_particle.png-88d1ff25cdd9ac5f29ca816beff1957f.ctex"
+uid="uid://btvcehrge1x07"
+path="res://.godot/imported/map.png-cd7a5184a5df11d9215b3113668c8674.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Dusty_particle.png"
-dest_files=["res://.godot/imported/Dusty_particle.png-88d1ff25cdd9ac5f29ca816beff1957f.ctex"]
+source_file="res://Art/z_other/map.png"
+dest_files=["res://.godot/imported/map.png-cd7a5184a5df11d9215b3113668c8674.ctex"]
 
 [params]
 

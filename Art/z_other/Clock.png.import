@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdq52mmiqbolh"
-path="res://.godot/imported/imposter_sprite.png-393bbf55d8a0b2fbb10ed9511bfb2cb6.ctex"
+uid="uid://srjifrek423w"
+path="res://.godot/imported/Clock.png-8676d73be101cb2ce3a0a39b59ccbb3a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/imposter_sprite.png"
-dest_files=["res://.godot/imported/imposter_sprite.png-393bbf55d8a0b2fbb10ed9511bfb2cb6.ctex"]
+source_file="res://Art/z_other/Clock.png"
+dest_files=["res://.godot/imported/Clock.png-8676d73be101cb2ce3a0a39b59ccbb3a.ctex"]
 
 [params]
 

@@ -61,6 +61,7 @@ func _process(delta: float) -> void:
 		
 	
 	
+<<<<<<< HEAD
 	if camera_c.enabled:
 		if Input.is_action_just_pressed("Left Click"):
 			camera_m.enabled = true
@@ -68,6 +69,10 @@ func _process(delta: float) -> void:
 	
 	if camera_d.enabled:
 		if Input.is_action_just_pressed("Left Click"):
+=======
+	if instructions.visible:
+		if Input.is_action_just_pressed("Left Click") or Input.is_action_just_pressed("Left Click"):
+>>>>>>> b17c7120ee837fd8b260005efffa4b8d0dfd41a0
 			scary_bro.visible = false
 		_instructonmodulator(delta)
 
@@ -79,7 +84,6 @@ func _instructonmodulator(delta): #transitioning scenes with (STYLE!!) over here
 				get_tree().change_scene_to_file("res://game_big.tscn")
 			instructions.modulate -= Color(.1,.1,.1,0)
 			modulate_num = 0
-		pass
 
 func _on_special_timer_timeout() -> void: # Sprite static effect normal if 90 is greater than a random number from 1 to 100. Specal frame otherwise
 	if randi_range(1,100) >= 90:

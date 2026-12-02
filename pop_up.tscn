@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bgxj4itbi4dwb"]
 
-[ext_resource type="Texture2D" uid="uid://cncxwq5442t2f" path="res://Art/ad_1.png" id="1_xhdr8"]
+[ext_resource type="Texture2D" uid="uid://cncxwq5442t2f" path="res://Art/ui_elements/ad_1.png" id="1_xhdr8"]
 [ext_resource type="Script" uid="uid://b51t8i0f7s045" path="res://Scripts/pop_up.gd" id="2_15nyw"]
-[ext_resource type="Texture2D" uid="uid://bndwg4h8p0b5v" path="res://Art/x_button.png" id="3_15nyw"]
+[ext_resource type="Texture2D" uid="uid://bndwg4h8p0b5v" path="res://Art/ui_elements/x_button.png" id="3_15nyw"]
 
 [node name="Pop_up" type="Sprite2D" unique_id=336873054]
 texture = ExtResource("1_xhdr8")
