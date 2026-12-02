@@ -7,15 +7,17 @@ extends Node2D
 @onready var m1 = $M1
 @onready var m2 = $M2
 @onready var m3 = $M3
-@onready var camera = $Camera2D
-@onready var instructions = $Camera2D/BigBackground
+@onready var camera_d = $Directions
+@onready var camera_c = $ControlsCam
+@onready var camera_m = $MainCam
+@onready var instructions = $Directions/BigBackground
 
 var frame_count = 0
 var modulate_num = 0
 
 func _ready() -> void:
 	icon.position = m1.position
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	# Up
 	if Input.is_action_just_pressed("ui_down"):
 		if icon.position == m1.position:
@@ -37,9 +39,12 @@ func _process(_delta: float) -> void:
 	# Selector
 	if Input.is_action_just_pressed("ui_accept"):
 		if icon.position == m1.position:
-			camera.enabled = true
-			instructions.visible = true
+			camera_d.enabled = true
+			camera_m.enabled = false
 		elif icon.position == m2.position:
+			camera_c.enabled = true
+			camera_m.enabled = false
+			#show controls and other stuff like that with either a new scene(not recomended) or in the same scene as this one(i would do it right now but i have ran out of time)
 			pass
 		else: get_tree().quit()
 
@@ -56,24 +61,28 @@ func _process(_delta: float) -> void:
 		
 	
 	
-	if instructions.visible:
+	if camera_c.enabled:
+		if Input.is_action_just_pressed("Left Click"):
+			camera_m.enabled = true
+			camera_c.enabled = false
+	
+	if camera_d.enabled:
 		if Input.is_action_just_pressed("Left Click"):
 			scary_bro.visible = false
-		_instructonmodulator(_delta)
+		_instructonmodulator(delta)
 
-func _instructonmodulator(_delta):
+func _instructonmodulator(delta): #transitioning scenes with (STYLE!!) over here
 	if scary_bro.visible != true:
-		modulate_num += 100*_delta
+		modulate_num += 100*delta
 		if modulate_num >= 10:
 			if instructions.modulate.r <= -.1:
 				get_tree().change_scene_to_file("res://game_big.tscn")
 			instructions.modulate -= Color(.1,.1,.1,0)
-			print(instructions.modulate)
 			modulate_num = 0
 		pass
 
 func _on_special_timer_timeout() -> void: # Sprite static effect normal if 90 is greater than a random number from 1 to 100. Specal frame otherwise
-	if randf_range(1,100) >= 90:
-		scary_bro.frame = randf_range(17,24)
+	if randi_range(1,100) >= 90:
+		scary_bro.frame = randi_range(17,24)
 	else:
-		scary_bro.frame = randf_range(1,16)
+		scary_bro.frame = randi_range(1,16)
