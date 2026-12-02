@@ -19,8 +19,12 @@ func _ready() -> void:
 	icon.position = m1.position
 
 func _process(_delta: float) -> void:
+<<<<<<< HEAD
 	if Input.is_action_just_pressed("Left Click"):
 		scary_bro.visible = false
+=======
+
+>>>>>>> 74d0cc6a869814036ac8253a02c14bbe27570a64
 	# Up
 	if Input.is_action_just_pressed("ui_down"):
 		if icon.position == m1.position:
@@ -62,6 +66,8 @@ func _process(_delta: float) -> void:
 	if static_effect.global_position.y > 125:
 		static_effect.global_position.y = 0
 		
+	if instructions.visible == true and Input.is_action_just_pressed("Left Click"):
+		scary_bro.visible = false
 	
 	
 	if camera_c.enabled:
@@ -81,6 +87,7 @@ func _instructonmodulator(delta): #transitioning scenes with (STYLE!!) over here
 			if instructions.modulate.r <= -.1:
 				get_tree().change_scene_to_file("res://game_big.tscn")
 			instructions.modulate -= Color(.1,.1,.1,0)
+			#print(instructions.modulate)
 			modulate_num = 0
 
 func _on_special_timer_timeout() -> void: # Sprite static effect normal if 90 is greater than a random number from 1 to 100. Specal frame otherwise

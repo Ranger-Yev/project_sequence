@@ -122,4 +122,4 @@ func _process(_delta: float) -> void:
 			for fish in row.get_children():
 				fish.stop_this_fish()
 		value = rod.get_value_of_rod()
-		print(value)
+		#print(value)
