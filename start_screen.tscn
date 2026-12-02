@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://doc1uwjdp8v3a" path="res://Art/z_other/Sprite-0001.png" id="3_afy8x"]
 [ext_resource type="Texture2D" uid="uid://dt5ashb2i6kxc" path="res://Art/z_other/Big-background.png" id="5_cdgt5"]
 [ext_resource type="PackedScene" uid="uid://p50x5rp412vk" path="res://static.tscn" id="5_vdywr"]
+[ext_resource type="Texture2D" uid="uid://srjifrek423w" path="res://Art/z_other/Clock.png" id="6_cdgt5"]
 
 [sub_resource type="Animation" id="Animation_k1na2"]
 resource_name = "icon_animation"
@@ -42,13 +43,13 @@ scale = Vector2(6.1160154, 4.8960657)
 text = "START"
 metadata/_edit_use_anchors_ = true
 
-[node name="Options" type="Label" parent="." unique_id=1089950356]
+[node name="Controls" type="Label" parent="." unique_id=1089950356]
 offset_left = 207.99994
 offset_top = 229.99998
 offset_right = 278.99994
 offset_bottom = 252.99998
 scale = Vector2(6.1160154, 4.8960657)
-text = "OPTIONS"
+text = "CONTROLS"
 metadata/_edit_use_anchors_ = true
 
 [node name="Quit" type="Label" parent="." unique_id=1331766269]
@@ -99,17 +100,17 @@ energy = 300.0
 texture = SubResource("GradientTexture2D_42brd")
 texture_scale = 1.75
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=862654965]
+[node name="Directions" type="Camera2D" parent="." unique_id=862654965]
 position = Vector2(728.00006, 1196)
 enabled = false
 
-[node name="BigBackground" type="Sprite2D" parent="Camera2D" unique_id=1214114605]
+[node name="BigBackground" type="Sprite2D" parent="Directions" unique_id=1214114605]
 visible = false
 position = Vector2(-6, 14)
 scale = Vector2(9.450001, 7.4635434)
 texture = ExtResource("5_cdgt5")
 
-[node name="Get ready" type="Label" parent="Camera2D" unique_id=2025500515]
+[node name="Get ready" type="Label" parent="Directions" unique_id=2025500515]
 offset_left = -426.00012
 offset_top = -319.0
 offset_right = -281.62506
@@ -119,7 +120,7 @@ theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.47058824)
 text = "G E T  R E A D Y . . ."
 
-[node name="Instructions" type="Label" parent="Camera2D" unique_id=1248821959]
+[node name="Instructions" type="Label" parent="Directions" unique_id=1248821959]
 offset_left = -583.00006
 offset_top = -229.0
 offset_right = -392.00006
@@ -135,5 +136,15 @@ text = "/////////////////////////////////////////////////////
    one may be used at a time. Keep foes out.
           PRESS LEFT CLICK TO CONTINUE 
 /////////////////////////////////////////////////////"
+
+[node name="ControlsCam" type="Camera2D" parent="." unique_id=1567044231]
+position = Vector2(2179.0002, 320)
+enabled = false
+
+[node name="Clock" type="Sprite2D" parent="ControlsCam" unique_id=101736070]
+texture = ExtResource("6_cdgt5")
+
+[node name="MainCam" type="Camera2D" parent="." unique_id=1187421260]
+position = Vector2(592.00006, 324)
 
 [connection signal="timeout" from="Special timer" to="." method="_on_special_timer_timeout"]
