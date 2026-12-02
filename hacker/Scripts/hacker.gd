@@ -29,8 +29,8 @@ func _process(_delta: float) -> void:
 	if !check_for_parents and itself.get_parent().name == "hackers":
 		parent = itself.get_parent()
 		pap = parent.get_parent()
-			
 		check_for_parents = 1
+		
 	if parent != null:
 		if !run_once and !debug_mode:
 			pass

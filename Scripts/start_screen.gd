@@ -61,10 +61,6 @@ func _process(_delta: float) -> void:
 	if static_effect.global_position.y > 125:
 		static_effect.global_position.y = 0
 		
-	if instructions.visible == true and Input.is_action_just_pressed("Left Click"):
-		scary_bro.visible = false
-	
-	
 	if camera_c.enabled:
 		if Input.is_action_just_pressed("Left Click"):
 			camera_m.enabled = true
@@ -73,6 +69,8 @@ func _process(_delta: float) -> void:
 	if camera_d.enabled:
 		if Input.is_action_just_pressed("Left Click"):
 			pass
+	if instructions.visible == true and Input.is_action_just_pressed("Left Click"):
+		scary_bro.visible = false
 	_instructonmodulator(_delta)
 
 func _instructonmodulator(delta): #transitioning scenes with (STYLE!!) over here

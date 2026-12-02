@@ -19,10 +19,11 @@ extends Node2D
 var look_sides = 0
 var mouse_pos
 var lights_on = false
-var door_closed = false
+var door_closed = [false, false] # [ left , right ]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	doors_update()
 	if Input.is_action_just_pressed("Right Click") and cam.is_current(): # moved from a function because why was this not in process?????
 		if lights_on:
 			light.visible = false
@@ -48,6 +49,7 @@ func _process(delta: float) -> void:
 		#print("Positive, ", right_look.global_position.x , " : Limit, ", positive_x_limit.global_position.x)
 		cam.position.x += 500*delta
 		cam_button.global_position.x += 500*delta
+
 	
 func _on_left_look_mouse_entered() -> void:
 	look_sides = -1
@@ -72,14 +74,16 @@ func _on_button_area_mouse_entered() -> void: # terminal cam
 	cam.enabled = false
 	light.visible = false
 	lights_on = false
+	
+func doors_update() -> void:
+	if door_closed[0] != false or door_closed[1] != false:
+		if door_closed[1] == false:
+			layout3.frame = 2
+		if door_closed[0] == false:
+			layout3.frame = 3
+	else:
+		layout3.frame = 4
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Left Click"):
-		if !door_closed:
-			layout3.frame = 2
-			door_closed = true
-			print(door_closed)
-		else: 
-			layout3.frame = 1
-			door_closed = false
-			print(door_closed)
+		door_closed[0] = true
