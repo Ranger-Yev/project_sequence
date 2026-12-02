@@ -16,6 +16,8 @@ var modulate_num = 0
 func _ready() -> void:
 	icon.position = m1.position
 func _process(_delta: float) -> void:
+	if (instructions.visible == true and Input.is_action_just_pressed("ui_accept")) or Input.is_action_just_pressed("Left Click"):
+		scary_bro.visible = false
 	# Up
 	if Input.is_action_just_pressed("ui_down"):
 		if icon.position == m1.position:
@@ -56,10 +58,8 @@ func _process(_delta: float) -> void:
 		
 	
 	
-	if instructions.visible:
-		if Input.is_action_just_pressed("Left Click") or Input.is_action_just_pressed("Left Click"):
-			scary_bro.visible = false
-		_instructonmodulator(_delta)
+
+	_instructonmodulator(_delta)
 
 func _instructonmodulator(_delta):
 	if scary_bro.visible != true:
