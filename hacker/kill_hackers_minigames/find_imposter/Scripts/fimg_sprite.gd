@@ -6,6 +6,8 @@ var imposter_texture: Texture2D = preload("res://Art/z_other/imposter_sprite.png
 @onready var itself = $"."
 @onready var sprite = $sprite
 
+var clicked = false
+
 func _process(_delta: float) -> void:
 	
 	if sprite.texture == not_imposter_texture:
@@ -23,3 +25,8 @@ func set_imposter(is_impster: bool) -> void:
 		sprite.texture = imposter_texture
 		return
 	sprite.texture = not_imposter_texture
+
+
+func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event.is_action_pressed("Left Click"):
+		clicked = true

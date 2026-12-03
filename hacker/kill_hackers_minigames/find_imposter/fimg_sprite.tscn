@@ -17,3 +17,5 @@ texture = ExtResource("2_5j74b")
 
 [node name="click_hitbox" type="CollisionShape2D" parent="click_area" unique_id=569115082]
 shape = SubResource("RectangleShape2D_5lc62")
+
+[connection signal="input_event" from="click_area" to="." method="_on_click_area_input_event"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cop8es51wqlyd"]
 
 [ext_resource type="Script" uid="uid://brl1qw4abal2w" path="res://hacker/kill_hackers_minigames/find_imposter/Scripts/find_imposter_mg.gd" id="1_mupho"]
+[ext_resource type="PackedScene" uid="uid://5nbysowujrgb" path="res://text_engine/text_engine.tscn" id="2_sunfc"]
 
 [node name="Find_Imposter_MG" type="Node2D" unique_id=818872972]
 script = ExtResource("1_mupho")
@@ -68,3 +69,8 @@ position = Vector2(758, 542)
 position = Vector2(932, 547)
 
 [node name="fimg_sprites_go_here" type="Node" parent="." unique_id=1490063921]
+
+[node name="text_engine" parent="." unique_id=944283554 instance=ExtResource("2_sunfc")]
+
+[node name="game_win_lose_text_pos" type="Marker2D" parent="." unique_id=1605729298]
+position = Vector2(385, 307)

@@ -45,7 +45,7 @@ func _process(_delta: float) -> void:
 	ter_out += ter_std_interface + ter_rep_data_str_list[0] + str(data) + ter_rep_data_str_list[1]
 	ter_out += ter_std_interface + ter_mini_game_choice_instruction[0] + mg_kill_hackers + ter_mini_game_choice_instruction[1] + mg_get_data
 	#print(str(hackers.get_child_count()))
-	text_engine.spawn_let(1, ter_out, 0.0625, start_position, color)
+	text_engine.write(1, ter_out, 0.0625, start_position, color)
 	
 	#if test_phase_timer.is_stopped():
 		#test_phase_timer.start()

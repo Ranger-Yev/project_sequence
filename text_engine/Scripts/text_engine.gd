@@ -108,7 +108,8 @@ func is_special_character(int_char: int) -> Array:
 	
 	return [-1]
 
-func spawn_let(font: int, str_to_convert: String, size: float, start_pos: Vector2, color: Color) -> void: # font = index of font, let = index - 1
+func write(font: int, str_to_convert: String, size: float, start_pos: Vector2, color: Color) -> void:
+	# 0 for tink, 1 for prog | string to convert to letters on screen | text scale multi | start position | color
 	pos = start_pos
 	var arr = []
 	for i in str_to_convert: # lowercase everything

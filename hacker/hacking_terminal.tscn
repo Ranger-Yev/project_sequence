@@ -38,6 +38,8 @@ position = Vector2(-320, -180)
 position = Vector2(4.5, 4.5)
 shape = SubResource("RectangleShape2D_s37yc")
 
+[node name="current_mg" type="Node2D" parent="." unique_id=391346789]
+
 [connection signal="timeout" from="hacker_spawn_timer" to="." method="_on_hacker_spawn_timer_timeout"]
 [connection signal="timeout" from="test_switcher" to="." method="_on_test_switcher_timeout"]
 [connection signal="input_event" from="x_button" to="." method="_on_x_button_input_event"]
