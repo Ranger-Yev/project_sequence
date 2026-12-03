@@ -85,6 +85,6 @@ func _instructonmodulator(delta): #transitioning scenes with (STYLE!!) over here
 
 func _on_special_timer_timeout() -> void: # Sprite static effect normal if 90 is greater than a random number from 1 to 100. Specal frame otherwise
 	if randi_range(1,100) >= 90:
-		scary_bro.frame = randi_range(17,24)
+		scary_bro.frame = randi_range(17,23)
 	else:
 		scary_bro.frame = randi_range(1,16)

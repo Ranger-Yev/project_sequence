@@ -75,12 +75,13 @@ func _on_button_area_mouse_entered() -> void: # terminal cam
 func doors_update() -> void:
 	if door_closed[0] != false or door_closed[1] != false:
 		if door_closed[1] == false:
-			layout3.frame = 2
+			layout3.frame = 1
 		if door_closed[0] == false:
-			layout3.frame = 3
+			layout3.frame = 2
 	else:
-		layout3.frame = 4
+		layout3.frame = 3
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Left Click"):
-		door_closed[0] = true
+		if door_closed[0] == false: door_closed[0] = true
+		else: door_closed[0] = false
