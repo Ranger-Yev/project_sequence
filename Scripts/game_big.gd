@@ -24,110 +24,120 @@ func _process(_delta: float) -> void:
 		
 	if room_progress <= 0:
 		if not can_enemy_move:
-			print("cant move! im on " , room_progress)
 			if enemy_move_timer.is_stopped():
 				enemy_move_timer.start()
 		if can_enemy_move:
-			print("i can move! im on " , room_progress)
 			if randi_range(0,100) <= 10:
 				room_progress = 1
 				can_enemy_move = false
 	if room_progress == 1:
 		if not can_enemy_move:
-			print("cant move! im on " , room_progress)
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
-			print("i can move! im on " , room_progress)
 			if randi_range(0,100) <= 10:
 				room_progress = 2
 				can_enemy_move = false
 	if room_progress == 2:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 3
 				can_enemy_move = false
 	if room_progress == 3:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 4
 				can_enemy_move = false
 	if room_progress == 4:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 5
 				can_enemy_move = false
 	if room_progress == 5:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 6
 				can_enemy_move = false
 	if room_progress == 6:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 7
 				can_enemy_move = false
 	if room_progress == 7:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 8
 				can_enemy_move = false
 	if room_progress == 8:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 9
 				can_enemy_move = false
 	if room_progress == 9:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 10
 				can_enemy_move = false
 	if room_progress == 10:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 11
 				can_enemy_move = false
 	if room_progress == 11:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 12
 				can_enemy_move = false
 	if room_progress == 12:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 13
 				can_enemy_move = false
 	if room_progress == 13:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 14
 				can_enemy_move = false
 	if room_progress == 14:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				room_progress = 15
@@ -135,7 +145,8 @@ func _process(_delta: float) -> void:
 			zero_at_your_door.visible = true
 	if room_progress == 15:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
 			if randi_range(0,100) <= 10:
 				game_over = true
@@ -153,24 +164,25 @@ func _process(_delta: float) -> void:
 		if room_progress == 5:
 			zero_the_camera_threat.position = Vector2(6400,300)
 		if room_progress == 6:
-			zero_the_camera_threat.position = Vector2(6500,120)
+			zero_the_camera_threat.position = Vector2(7400,120)
 		if room_progress == 7:
-			zero_the_camera_threat.position = Vector2(6700,230)
+			zero_the_camera_threat.position = Vector2(8400,230)
 		if room_progress == 8:
-			zero_the_camera_threat.position = Vector2(6900,300)
+			zero_the_camera_threat.position = Vector2(9400,300)
 		if room_progress == 9:
-			zero_the_camera_threat.position = Vector2(7000,550)
+			zero_the_camera_threat.position = Vector2(10400,550)
 		if room_progress == 10:
-			zero_the_camera_threat.position = Vector2(7150,300)
+			zero_the_camera_threat.position = Vector2(11400,300)
 		if room_progress == 11:
-			zero_the_camera_threat.position = Vector2(7300,150)
+			zero_the_camera_threat.position = Vector2(12400,150)
 		if room_progress == 12:
-			zero_the_camera_threat.position = Vector2(7500,200)
+			zero_the_camera_threat.position = Vector2(13400,200)
 		if room_progress == 13:
-			zero_the_camera_threat.position = Vector2(7650,400)
+			zero_the_camera_threat.position = Vector2(14400,400)
 		if room_progress == 14:
-			zero_the_camera_threat.position = Vector2(7800,200)
+			zero_the_camera_threat.position = Vector2(15400,200)
 		if room_progress == 15:
+			zero_the_camera_threat.position = Vector2(16660,300)
 			pass # Zero Gonna Slime You
 				#send to gameover scene
 

@@ -256,7 +256,7 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_42brd")
 
 [node name="0" type="Sprite2D" parent="." unique_id=881348212]
-position = Vector2(595, 338)
+position = Vector2(962, -922)
 texture = ExtResource("11_hdvee")
 
 [connection signal="pressed" from="Camera2D/Button" to="." method="_on_button_pressed"]
