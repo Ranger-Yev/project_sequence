@@ -1,89 +1,137 @@
 extends Node2D
 
-@onready var Threat_Move_Timer = $"Threat Move Timer"
+@onready var Threat_Move_Timer = $"ThreatMoveTimer"
 var chance_of_moving = 10
 var room_progress = 0
 var old_number
 var is_night_survived = false
-@onready var camera1 = $"Open Cams/Cam1"
-@onready var camera2 = $"Open Cams/Cam2"
-@onready var camera3 = $"Open Cams/Cam3"
-@onready var camera4 = $"Open Cams/Cam4"
-@onready var camera5 = $"Open Cams/Cam5"
-@onready var camera6 = $"Open Cams/Cam6"
 @onready var hacking_terminal = $hacking_terminal
 @onready var zero_the_camera_threat = $"Open Cams/0"
 @onready var zero_at_your_door = $"main_office/Zero"
 @onready var night_timer = $"Night Timer"
+@onready var enemy_move_timer = $EnemyMoveTimer
 
 var systems_running = 0 # number of systems currently running - for the surge/brown out feature
 var game_over = false
 var run_once = 0
+var can_enemy_move = false
 
 func _process(_delta: float) -> void:
-	if night_timer.is_stopped():
-		is_night_survived = true
-	
-	if !run_once:
-		run_once += 1
-	
 	if game_over:
 		get_tree().change_scene_to_file("res://game_over.tscn")
 		
-
-func _on_threat_move_timer_timeout() -> void:
-	old_number = room_progress
-	
 	if room_progress <= 0:
-		if randi_range(0,100) <= 10:
-			room_progress = 1
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 1
+				can_enemy_move = false
 	if room_progress == 1:
-		if randi_range(0,100) <= 10:
-			room_progress = 2
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 2
+				can_enemy_move = false
 	if room_progress == 2:
-		if randi_range(0,100) <= 10:
-			room_progress = 3
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 3
+				can_enemy_move = false
 	if room_progress == 3:
-		if randi_range(0,100) <= 10:
-			room_progress = 4
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 4
+				can_enemy_move = false
 	if room_progress == 4:
-		if randi_range(0,100) <= 10:
-			room_progress = 5
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 5
+				can_enemy_move = false
 	if room_progress == 5:
-		if randi_range(0,100) <= 10:
-			room_progress = 6
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 6
+				can_enemy_move = false
 	if room_progress == 6:
-		if randi_range(0,100) <= 10:
-			room_progress = 7
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 7
+				can_enemy_move = false
 	if room_progress == 7:
-		if randi_range(0,100) <= 10:
-			room_progress = 8
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 8
+				can_enemy_move = false
 	if room_progress == 8:
-		if randi_range(0,100) <= 10:
-			room_progress = 9
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 9
+				can_enemy_move = false
 	if room_progress == 9:
-		if randi_range(0,100) <= 10:
-			room_progress = 10
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 10
+				can_enemy_move = false
 	if room_progress == 10:
-		if randi_range(0,100) <= 10:
-			room_progress = 11
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 11
+				can_enemy_move = false
 	if room_progress == 11:
-		if randi_range(0,100) <= 10:
-			room_progress = 12
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 12
+				can_enemy_move = false
 	if room_progress == 12:
-		if randi_range(0,100) <= 10:
-			room_progress = 13
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 13
+				can_enemy_move = false
 	if room_progress == 13:
-		if randi_range(0,100) <= 10:
-			room_progress = 14
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 14
+				can_enemy_move = false
 	if room_progress == 14:
-		if randi_range(0,100) <= 10:
-			room_progress = 15
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				room_progress = 15
+				can_enemy_move = false
 			zero_at_your_door.visible = true
 	if room_progress == 15:
-		if randi_range(0,100) <= 10:
-			game_over = true
-
+		if not can_enemy_move:
+			enemy_move_timer.start()
+		if can_enemy_move:
+			if randi_range(0,100) <= 10:
+				game_over = true
 	if room_progress != old_number:
 		if room_progress == 0:
 			zero_the_camera_threat.position = Vector2(600,400)
@@ -118,6 +166,17 @@ func _on_threat_move_timer_timeout() -> void:
 		if room_progress == 15:
 			pass # Zero Gonna Slime You
 				#send to gameover scene
+
+func _on_night_timer_timeout() -> void:
+	is_night_survived = true
+	
+func _on_threat_move_timer_timeout() -> void:
+	old_number = room_progress
+	
+func _on_enemy_move_timer_timeout() -> void:
+	can_enemy_move = true
+
+
 func round_to_dec(num, digit: int):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
 	

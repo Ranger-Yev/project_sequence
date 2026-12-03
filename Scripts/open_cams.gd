@@ -143,3 +143,7 @@ func _on_cam_15_input_event(_viewport: Node, event: InputEvent, _shape_idx: int)
 		current_camera_number = 14
 		actual_current_camera = current_camera_number * cam_size_number
 		cam.position.x = actual_current_camera
+
+
+func _on_enemy_move_timer_timeout() -> void:
+	pass # Replace with function body.
