@@ -28,6 +28,9 @@ size = Vector2(25.5, 123.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_42brd"]
 size = Vector2(55.5, 648)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s37yc"]
+size = Vector2(149, 257)
+
 [node name="main_office" type="Node2D" unique_id=1800851729]
 script = ExtResource("1_ia7or")
 
@@ -85,8 +88,8 @@ grow_vertical = 2
 rotation = 3.1415927
 size_flags_horizontal = 4
 
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=557360470]
-position = Vector2(603.00006, 324)
+[node name="flashlight" type="PointLight2D" parent="." unique_id=557360470]
+position = Vector2(603, 324)
 scale = Vector2(0.41550004, 0.3955)
 energy = 300.0
 texture = SubResource("GradientTexture2D_42brd")
@@ -140,6 +143,13 @@ shape = SubResource("RectangleShape2D_42brd")
 [node name="camera_center" type="Marker2D" parent="Camera2D" unique_id=16312020]
 position = Vector2(384, 324)
 
+[node name="right_door_handle" type="Area2D" parent="." unique_id=211147559]
+position = Vector2(803, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right_door_handle" unique_id=1319545139]
+position = Vector2(51.5, -1.5)
+shape = SubResource("RectangleShape2D_s37yc")
+
 [connection signal="timeout" from="Marker2D/Timer" to="Marker2D" method="_on_timer_timeout"]
 [connection signal="input_event" from="Doorswitch/Area2D" to="." method="_on_area_2d_input_event"]
 [connection signal="pressed" from="cam_button" to="." method="_on_button_pressed"]
@@ -148,3 +158,4 @@ position = Vector2(384, 324)
 [connection signal="mouse_exited" from="Camera2D/Left_Look" to="." method="_on_left_look_mouse_exited"]
 [connection signal="mouse_entered" from="Camera2D/Right_Look" to="." method="_on_right_look_mouse_entered"]
 [connection signal="mouse_exited" from="Camera2D/Right_Look" to="." method="_on_right_look_mouse_exited"]
+[connection signal="input_event" from="right_door_handle" to="." method="_on_right_door_handle_input_event"]
