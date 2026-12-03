@@ -13,7 +13,7 @@ var is_night_survived = false
 
 var systems_running = 0 # number of systems currently running - for the surge/brown out feature
 var game_over = false
-var run_once = 0
+var run_once = false
 var can_enemy_move = false
 
 func _process(_delta: float) -> void:
@@ -22,15 +22,20 @@ func _process(_delta: float) -> void:
 		
 	if room_progress <= 0:
 		if not can_enemy_move:
-			enemy_move_timer.start()
+			print("cant move! im on " , room_progress)
+			if enemy_move_timer.is_stopped():
+				enemy_move_timer.start()
 		if can_enemy_move:
+			print("i can move! im on " , room_progress)
 			if randi_range(0,100) <= 10:
 				room_progress = 1
 				can_enemy_move = false
 	if room_progress == 1:
 		if not can_enemy_move:
+			print("cant move! im on " , room_progress)
 			enemy_move_timer.start()
 		if can_enemy_move:
+			print("i can move! im on " , room_progress)
 			if randi_range(0,100) <= 10:
 				room_progress = 2
 				can_enemy_move = false
