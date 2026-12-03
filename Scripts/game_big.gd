@@ -1,5 +1,7 @@
 extends Node2D
 
+@export var debug_prints = true
+
 @onready var Threat_Move_Timer = $"ThreatMoveTimer"
 var chance_of_moving = 10
 var room_progress = 0

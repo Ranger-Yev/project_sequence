@@ -14,6 +14,15 @@ var hacker_scene: PackedScene = preload("res://hacker/hacker.tscn")
 @onready var parent = itself.get_parent()
 @onready var main_office = parent.find_child("main_office")
 @onready var main_office_cam = main_office.find_child("Camera2D")
+
+# mini-game scenes
+var mg_kh_fi: PackedScene = preload("res://hacker/kill_hackers_minigames/find_imposter/mg_find_imposter.tscn") # Find imposter
+
+var mg_gd_f: PackedScene = preload("res://hacker/capture_data_minigames/fishing_minigame/mg_fishing_data.tscn") # fishing
+
+var mg_kh_list = [mg_kh_fi] # Kill hackers
+var mg_gd_list = [mg_gd_f] # Get data
+
 var color =  Color(1.0, 0.718, 0.0, 1.0)
 var ter_std_interface = "yevhenii@yevhenii-B550-EAGLE-WIFI6:~$ " # terminal standard interface
 var ter_hack_det = "hackerAlarm -> NEW BREACH DETECTED&" # terminal hacker detected
@@ -64,7 +73,12 @@ func _process(_delta: float) -> void:
 			hackers.get_children()[0].set_num_hackers(1)
 		
 	if Input.is_action_just_pressed("S"):
-		pass
+		var game_to_play
+		if mg_kh_or_gd:
+			game_to_play = mg_kh_list.pick_random()
+			return
+		game_to_play = mg_gd_list.pick_random()
+		print(game_to_play)
 		# TO DO -> start playing a random mini-game from selected list
 	
 	if Input.is_action_just_pressed("Left"):
