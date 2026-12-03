@@ -64,7 +64,9 @@ func _process(_delta: float) -> void:
 			hackers.get_children()[0].set_num_hackers(1)
 		
 	if Input.is_action_just_pressed("S"):
-		hackers.get_children()[0].set_num_hackers(hackers.get_children()[0].get_num_hackers() - 1)
+		pass
+		# TO DO -> start playing a random mini-game from selected list
+	
 	if Input.is_action_just_pressed("Left"):
 		mg_kh_or_gd = true
 	if Input.is_action_just_pressed("Right"):

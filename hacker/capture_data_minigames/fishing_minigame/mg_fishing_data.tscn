@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://baxv7ohd38smx"]
 
-[ext_resource type="Script" uid="uid://dx0134ioypjcy" path="res://z_capture_data_minigames/fishing_minigame/Scripts/fishing_data.gd" id="1_8wysi"]
-[ext_resource type="PackedScene" uid="uid://dn8dtk246lnid" path="res://z_capture_data_minigames/fishing_minigame/data_rod.tscn" id="2_q1pve"]
+[ext_resource type="Script" uid="uid://dx0134ioypjcy" path="res://hacker/capture_data_minigames/fishing_minigame/Scripts/fishing_data.gd" id="1_1dmx1"]
+[ext_resource type="PackedScene" uid="uid://dn8dtk246lnid" path="res://hacker/capture_data_minigames/fishing_minigame/data_rod.tscn" id="2_i4l1s"]
 
 [node name="Fishing_Data" type="Node2D" unique_id=1692740793]
-script = ExtResource("1_8wysi")
+script = ExtResource("1_1dmx1")
 
-[node name="data_rod" parent="." unique_id=2072479645 instance=ExtResource("2_q1pve")]
+[node name="data_rod" parent="." unique_id=2072479645 instance=ExtResource("2_i4l1s")]
 position = Vector2(16, 16)
+speed = 200.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1222261130]
 position = Vector2(482, 269)

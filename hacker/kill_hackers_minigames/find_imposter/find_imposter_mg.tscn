@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cop8es51wqlyd"]
+
+[ext_resource type="Script" uid="uid://brl1qw4abal2w" path="res://hacker/kill_hackers_minigames/find_imposter/Scripts/find_imposter_mg.gd" id="1_mupho"]
+
+[node name="Find_Imposter_MG" type="Node2D" unique_id=818872972]
+script = ExtResource("1_mupho")
+
+[node name="spawn_markers" type="Node" parent="." unique_id=16532887]
+
+[node name="mark1" type="Marker2D" parent="spawn_markers" unique_id=363339284]
+position = Vector2(158, 66)
+
+[node name="mark2" type="Marker2D" parent="spawn_markers" unique_id=1087975373]
+position = Vector2(369, 69)
+
+[node name="mark3" type="Marker2D" parent="spawn_markers" unique_id=1670688987]
+position = Vector2(569, 71)
+
+[node name="mark4" type="Marker2D" parent="spawn_markers" unique_id=648967352]
+position = Vector2(753, 71)
+
+[node name="mark5" type="Marker2D" parent="spawn_markers" unique_id=179762842]
+position = Vector2(927, 76)
+
+[node name="mark6" type="Marker2D" parent="spawn_markers" unique_id=1338074992]
+position = Vector2(169, 223)
+
+[node name="mark7" type="Marker2D" parent="spawn_markers" unique_id=1455732517]
+position = Vector2(380, 226)
+
+[node name="mark8" type="Marker2D" parent="spawn_markers" unique_id=1229903922]
+position = Vector2(580, 228)
+
+[node name="mark9" type="Marker2D" parent="spawn_markers" unique_id=190991267]
+position = Vector2(764, 228)
+
+[node name="mark10" type="Marker2D" parent="spawn_markers" unique_id=703759111]
+position = Vector2(938, 233)
+
+[node name="mark11" type="Marker2D" parent="spawn_markers" unique_id=1500960934]
+position = Vector2(165, 373)
+
+[node name="mark12" type="Marker2D" parent="spawn_markers" unique_id=813865725]
+position = Vector2(376, 376)
+
+[node name="mark13" type="Marker2D" parent="spawn_markers" unique_id=101035755]
+position = Vector2(576, 378)
+
+[node name="mark14" type="Marker2D" parent="spawn_markers" unique_id=839210716]
+position = Vector2(760, 378)
+
+[node name="mark15" type="Marker2D" parent="spawn_markers" unique_id=389274316]
+position = Vector2(934, 383)
+
+[node name="mark16" type="Marker2D" parent="spawn_markers" unique_id=409917748]
+position = Vector2(163, 537)
+
+[node name="mark17" type="Marker2D" parent="spawn_markers" unique_id=1476817679]
+position = Vector2(374, 540)
+
+[node name="mark18" type="Marker2D" parent="spawn_markers" unique_id=718939274]
+position = Vector2(574, 542)
+
+[node name="mark19" type="Marker2D" parent="spawn_markers" unique_id=784442225]
+position = Vector2(758, 542)
+
+[node name="mark20" type="Marker2D" parent="spawn_markers" unique_id=821406341]
+position = Vector2(932, 547)
+
+[node name="fimg_sprites_go_here" type="Node" parent="." unique_id=1490063921]

@@ -8,7 +8,7 @@ extends Node2D
 @onready var row_5 = $rows/row_5
 @onready var rod = $data_rod
 
-var fish_of_data_scene: PackedScene = preload("res://z_capture_data_minigames/fishing_minigame/data_fish.tscn")
+var fish_of_data_scene: PackedScene = preload("res://hacker/capture_data_minigames/fishing_minigame/data_fish.tscn")
 
 # 5 rows, each row has less 'fish' in descending order. 
 # 1/5 row = 30 - 35 fish
@@ -32,6 +32,7 @@ var value = 0
 func _process(_delta: float) -> void:
 	if !do_once:
 		rod.set_limit(520.0)
+		rod.set_horizontal_limits(0.0, 950.0)
 		row_1_fish_count = randi_range(7,12)
 		row_2_fish_count = randi_range(6,10)
 		row_3_fish_count = randi_range(2,4)

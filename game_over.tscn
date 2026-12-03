@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xi5jlofh828r"]
 
-[ext_resource type="Script" uid="uid://cry6dlfgpfuug" path="res://game_over.gd" id="1_ccer4"]
+[ext_resource type="Script" uid="uid://cry6dlfgpfuug" path="res://Scripts/game_over.gd" id="1_ccer4"]
 [ext_resource type="Texture2D" uid="uid://dt5ashb2i6kxc" path="res://Art/z_other/Big-background.png" id="1_yxx3c"]
 [ext_resource type="Texture2D" uid="uid://bl1qy041pefcu" path="res://Art/ui_elements/gameover.png" id="3_ccer4"]
 
