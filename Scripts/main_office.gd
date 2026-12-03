@@ -2,7 +2,7 @@ extends Node2D
 @onready var cam = $Camera2D
 @onready var cam_button = $cam_button
 @onready var itself = $"." 
-@onready var light = $PointLight2D
+@onready var light = $flashlight
 @onready var layout3 = $Layout3
 @onready var negative_x_limit = $negative_x_limit
 @onready var positive_x_limit = $positive_x_limit
@@ -83,5 +83,11 @@ func doors_update() -> void:
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Left Click"):
-		if door_closed[0] == false: door_closed[0] = true
+		if door_closed[0] == false and door_closed[1] == false: door_closed[0] = true
 		else: door_closed[0] = false
+
+
+func _on_right_door_handle_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event.is_action_pressed("Left Click"):
+		if door_closed[1] == false and door_closed[0] == false: door_closed[1] = true
+		else: door_closed[1] = false
