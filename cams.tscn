@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://g5tsgtlaoly1" path="res://Art/ui_elements/cams_selector.png" id="3_80hud"]
 [ext_resource type="Texture2D" uid="uid://b1rijxoyqa46x" path="res://Art/cams/HoA_Cam.png" id="4_0kbmt"]
 [ext_resource type="Texture2D" uid="uid://tqpt7yra350u" path="res://Art/cams/HoP_Cam.png" id="5_hdvee"]
-[ext_resource type="Texture2D" uid="uid://crkr1egyoc73m" path="res://Art/cams/Prod_Cam.png" id="6_co2ng"]
-[ext_resource type="Texture2D" uid="uid://b8hp1haujlpuu" path="res://Art/cams/Records_Cam.png" id="7_yfh2k"]
-[ext_resource type="Texture2D" uid="uid://be6ni3j3lnnlh" path="res://Art/cams/Storage_Cam.png" id="8_rukh5"]
+[ext_resource type="Texture2D" uid="uid://cg0o1wbli33yu" path="res://Art/cams/Prod_Cam.png" id="6_co2ng"]
+[ext_resource type="Texture2D" uid="uid://dmbujal87f286" path="res://Art/cams/Records_Cam.png" id="7_yfh2k"]
+[ext_resource type="Texture2D" uid="uid://cwr4b0eohmb3o" path="res://Art/cams/Storage_Cam.png" id="8_rukh5"]
 [ext_resource type="Texture2D" uid="uid://6vwwvp1i3p1b" path="res://Art/ui_elements/Cam-button.png" id="9_0kbmt"]
 [ext_resource type="Texture2D" uid="uid://bvl3tt2360uwo" path="res://Art/z_other/Evil_one.png" id="11_hdvee"]
 [ext_resource type="Texture2D" uid="uid://cccbkm0qsjrru" path="res://Art/cams/admin_cam.png" id="12_3vh7m"]
@@ -258,6 +258,10 @@ shape = SubResource("RectangleShape2D_42brd")
 [node name="0" type="Sprite2D" parent="." unique_id=881348212]
 position = Vector2(962, -922)
 texture = ExtResource("11_hdvee")
+
+[node name="test" type="Marker2D" parent="." unique_id=1548981102]
+position = Vector2(11651, 286)
+gizmo_extents = 100.0
 
 [connection signal="pressed" from="Camera2D/Button" to="." method="_on_button_pressed"]
 [connection signal="input_event" from="Camera2D/CamsSelector/Cam1" to="." method="_on_cam_1_input_event"]
