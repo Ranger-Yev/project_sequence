@@ -1,15 +1,6 @@
 extends Node2D
 
-<<<<<<< HEAD
-=======
-@export var debug_prints = true
 
-@onready var Threat_Move_Timer = $"ThreatMoveTimer"
-var chance_of_moving = 10
-var room_progress = 0
-var old_number
-var is_night_survived = false
->>>>>>> 7b8e49a610fce11ffa2e130f85853e1adf65d365
 @onready var hacking_terminal = $hacking_terminal
 @onready var main_office = $main_office
 @onready var zero_the_camera_threat = $"Open Cams/0"
@@ -18,6 +9,9 @@ var is_night_survived = false
 @onready var enemy_move_timer = $EnemyMoveTimer
 @onready var Threat_Move_Timer = $"ThreatMoveTimer"
 @onready var win_or_loose = $"GameOver&YouWin"
+@onready var mcht = $minute_clock_hand_timer
+@onready var chm = $clock/clock_hand_mins
+@onready var chh = $clock/clock_hand_hours
 var chance_of_moving = 10
 var room_progress = 13
 var old_number
@@ -198,19 +192,21 @@ func _process(_delta: float) -> void:
 			zero_the_camera_threat.position = Vector2(15400,200)
 		if room_progress == 15:
 			zero_the_camera_threat.position = Vector2(16660,300)
-			pass # Zero Gonna Slime You
-				#send to gameover scene
 
 func _on_night_timer_timeout() -> void:
 	win_or_loose.visible = true
-	
+
 func _on_threat_move_timer_timeout() -> void:
 	old_number = room_progress
-	
+
 func _on_enemy_move_timer_timeout() -> void:
 	can_enemy_move = true
 
-
 func round_to_dec(num, digit: int):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
-	
+
+func _on_minute_clock_hand_timer_timeout() -> void:
+	mcht.start()
+	chm.rotation_degrees += 6.0
+	if fmod(chm.rotation_degrees, 360.0) == 0.0 and chm.rotation_degrees != 0.0:
+		chh.rotation_degrees += 30.0 

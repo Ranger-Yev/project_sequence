@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dhpafu1iu5a6a" path="res://cams.tscn" id="3_ehmcx"]
 [ext_resource type="PackedScene" uid="uid://cokatdy3b2lyp" path="res://hacker/hacking_terminal.tscn" id="4_4xpnr"]
 [ext_resource type="PackedScene" uid="uid://xi5jlofh828r" path="res://game_over.tscn" id="5_4xpnr"]
+[ext_resource type="Texture2D" uid="uid://srjifrek423w" path="res://Art/z_other/Clock.png" id="6_j8qra"]
+[ext_resource type="Texture2D" uid="uid://bhprs5hpe0suq" path="res://Art/z_other/clock_hand.png" id="7_a3bsu"]
 
 [sub_resource type="Animation" id="Animation_ehmcx"]
 resource_name = "JUMPSCARE!!!"
@@ -49,7 +51,24 @@ one_shot = true
 [node name="GameOver&YouWin" parent="." unique_id=574797341 instance=ExtResource("5_4xpnr")]
 position = Vector2(637, 2507)
 
+[node name="clock" type="Sprite2D" parent="." unique_id=885026706]
+position = Vector2(600, 100)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_j8qra")
+
+[node name="clock_hand_mins" type="Sprite2D" parent="clock" unique_id=1265136470]
+texture = ExtResource("7_a3bsu")
+
+[node name="clock_hand_hours" type="Sprite2D" parent="clock" unique_id=1791563165]
+scale = Vector2(1.5, 0.8)
+texture = ExtResource("7_a3bsu")
+
+[node name="minute_clock_hand_timer" type="Timer" parent="." unique_id=1483799053]
+wait_time = 0.1
+autostart = true
+
 [connection signal="timeout" from="Night Timer" to="." method="_on_night_timer_timeout"]
 [connection signal="timeout" from="ThreatMoveTimer" to="." method="_on_threat_move_timer_timeout"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="timeout" from="EnemyMoveTimer" to="." method="_on_enemy_move_timer_timeout"]
+[connection signal="timeout" from="minute_clock_hand_timer" to="." method="_on_minute_clock_hand_timer_timeout"]
