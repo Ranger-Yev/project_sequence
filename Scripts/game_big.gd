@@ -1,15 +1,6 @@
 extends Node2D
 
-<<<<<<< HEAD
-=======
 @export var debug_prints = true
-
-@onready var Threat_Move_Timer = $"ThreatMoveTimer"
-var chance_of_moving = 10
-var room_progress = 0
-var old_number
-var is_night_survived = false
->>>>>>> 7b8e49a610fce11ffa2e130f85853e1adf65d365
 @onready var hacking_terminal = $hacking_terminal
 @onready var main_office = $main_office
 @onready var zero_the_camera_threat = $"Open Cams/0"
@@ -18,7 +9,11 @@ var is_night_survived = false
 @onready var enemy_move_timer = $EnemyMoveTimer
 @onready var Threat_Move_Timer = $"ThreatMoveTimer"
 @onready var win_or_loose = $"GameOver&YouWin"
-var chance_of_moving = 10
+@onready var win_or_loose_text_s = $"GameOver&YouWin/EndMessage"
+@onready var win_or_loose_text_b = $"GameOver&YouWin/WinOrLoose"
+@onready var win_or_loose_cam = $"GameOver&YouWin/Camera2D"
+@onready var zeros_waiting = $"Zero'sWaitTimer"
+var chance_of_moving = false
 var room_progress = 13
 var old_number
 var systems_running = 0 # number of systems currently running - for the surge/brown out feature
@@ -28,13 +23,12 @@ var run_once = false
 var can_enemy_move = false
 
 func _process(_delta: float) -> void:
-	print("MAIN OFFICE -> ", main_office.cam.enabled)
-	print("TERMINAL -> ", main_office.terminal_cam.enabled)
-	print("CAMS -> ", main_office.open_cams_cam.enabled)
 	if room_progress == 15:
 		zero_at_your_door.visible = true
 	if game_over:
-		get_tree().change_scene_to_file("res://game_over.tscn")
+		_on_gameover_or_win()
+		
+	
 		
 	if room_progress <= 0:
 		if not can_enemy_move:
@@ -162,9 +156,15 @@ func _process(_delta: float) -> void:
 				enemy_move_timer.start()
 		if can_enemy_move:
 			if main_office.door_closed[0] == true: # if the left door is closed
-				print("it should happen now")
+				if !can_enemy_move: 
+					zeros_waiting.start()
+					can_enemy_move = true
+				if zeros_waiting.is_stopped():
+					room_progress = 0
+					can_enemy_move = false
 			elif randi_range(0,0) <= 10:
 				game_over = true
+			else: pass
 	if room_progress != old_number:
 		if room_progress == 0:
 			zero_the_camera_threat.position = Vector2(600,400)
@@ -187,9 +187,9 @@ func _process(_delta: float) -> void:
 		if room_progress == 9:
 			zero_the_camera_threat.position = Vector2(10400,550)
 		if room_progress == 10:
-			zero_the_camera_threat.position = Vector2(11400,300)
+			zero_the_camera_threat.position = Vector2(11800,300)
 		if room_progress == 11:
-			zero_the_camera_threat.position = Vector2(12400,150)
+			zero_the_camera_threat.position = Vector2(12000,150)
 		if room_progress == 12:
 			zero_the_camera_threat.position = Vector2(13400,200)
 		if room_progress == 13:
@@ -199,7 +199,7 @@ func _process(_delta: float) -> void:
 		if room_progress == 15:
 			zero_the_camera_threat.position = Vector2(16660,300)
 			pass # Zero Gonna Slime You
-				#send to gameover scene
+
 
 func _on_night_timer_timeout() -> void:
 	win_or_loose.visible = true
@@ -214,3 +214,14 @@ func _on_enemy_move_timer_timeout() -> void:
 func round_to_dec(num, digit: int):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
 	
+	
+
+func _on_gameover_or_win() -> void:
+	get_viewport().get_camera_2d().enabled = false #whatever current cam it is, it's gonna be false!
+	win_or_loose_cam.enabled = true
+	if is_night_survived:
+		win_or_loose_text_b.text = "Y O U    W I N ! ! !"
+		win_or_loose_text_s.text = "Good Job Soldger! Commander will hear the good news."
+	else:
+		win_or_loose_text_b.text = "Y O U  D I E D . . ."
+		win_or_loose_text_s.text = "Sir, I'm here to report a casualty..."

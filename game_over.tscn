@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://xi5jlofh828r"]
 
-[ext_resource type="Script" uid="uid://bs2yp5lul7wdq" path="res://Scripts/win_or_loose.gd" id="1_ccer4"]
 [ext_resource type="Texture2D" uid="uid://dt5ashb2i6kxc" path="res://Art/z_other/Big-background.png" id="1_yxx3c"]
 
-[node name="GameOver" type="Node2D" unique_id=574797341]
-script = ExtResource("1_ccer4")
+[node name="GameOverAndYouWin" type="Node2D" unique_id=574797341]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1290012178]
 
