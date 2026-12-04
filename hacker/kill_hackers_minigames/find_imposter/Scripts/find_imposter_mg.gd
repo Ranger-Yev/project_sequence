@@ -2,14 +2,14 @@ extends Node2D
 
 @onready var fimg_sprite_scene: PackedScene = preload("res://hacker/kill_hackers_minigames/find_imposter/fimg_sprite.tscn")
 @onready var all_fimg_sprites = $fimg_sprites_go_here
-var limits = [Vector2(0.0, 0.0), Vector2(1152.0, 648.0)]
+var limits = [Vector2(-576.0, -324.0), Vector2(576.0, 324.0)]
 
 @export var num_of_fimg_sprites = 5
 @export var num_of_fimg_imposters = 1
 
 @onready var text_engine = $"../../text_engine"
 
-@onready var text_pos = $game_win_lose_text_pos.global_position
+@onready var text_pos = $game_win_lose_text_pos.position
 
 
 var win_text = "You spotted the imposter! 1 hacker loses their life."
@@ -33,7 +33,7 @@ func _ready() -> void:
 				marks_alr_used.append(mark.name)
 				var new_fimg_sprite = fimg_sprite_scene.instantiate() as Node2D
 				all_fimg_sprites.add_child(new_fimg_sprite)
-				new_fimg_sprite.global_position = mark.global_position
+				new_fimg_sprite.position = mark.position
 				num_of_fimg_sprites -= 1
 	
 	var sprites_alr_used = []

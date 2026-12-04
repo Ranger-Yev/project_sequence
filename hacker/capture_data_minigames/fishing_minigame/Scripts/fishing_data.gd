@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var itself = $"."
 @onready var all_rows = $rows.get_children()
 @onready var row_1 = $rows/row_1
 @onready var row_2 = $rows/row_2
@@ -17,8 +18,6 @@ var fish_of_data_scene: PackedScene = preload("res://hacker/capture_data_minigam
 # 4/5 row = 5-7 fish
 # 5/5 row = 1  SUPA FISH
 
-var do_once = false
-
 var row_1_fish_count: int
 var row_2_fish_count: int
 var row_3_fish_count: int
@@ -29,88 +28,96 @@ var fca = [] # fish count array
 var stop_all = false
 var value = 0
 
+func _ready() -> void:
+	var y_limits = Vector2(17.0, 520.0)
+	var x_limits = Vector2(0.0, 950.0)
+	if itself.get_parent() != null:
+		y_limits.x = -307.0; y_limits.y = 300.0
+		x_limits.x = -546.0; x_limits.y = 546.0
+	
+	rod.position = Vector2(0, y_limits.x)
+	rod.set_limit(y_limits.x, y_limits.y)
+	rod.set_horizontal_limits(x_limits.x, x_limits.y)
+
+	row_1_fish_count = randi_range(7,12)
+	row_2_fish_count = randi_range(6,10)
+	row_3_fish_count = randi_range(2,4)
+	row_4_fish_count = randi_range(1,3)
+	row_5_fish_count = 1
+	fca = [row_1_fish_count, row_2_fish_count, row_3_fish_count, row_4_fish_count, row_5_fish_count]
+	#print(fca)
+	for i in range(0, fca[0]):
+		var new_data_fish = fish_of_data_scene.instantiate() as Node2D
+		new_data_fish.set_limits(x_limits.x, x_limits.y)
+		new_data_fish.add_speed(randf_range(-50, 50.0))
+		new_data_fish.position = Vector2(randf_range(x_limits.x, x_limits.y), row_1.position.y)
+		row_1.add_child(new_data_fish)
+		var dir = randi_range(0,1)
+		if dir == 0:
+			dir = -1
+		new_data_fish.set_dir(dir)
+		new_data_fish.set_color(0)
+		new_data_fish.position.y += randf_range(-25.0, 25.0)
+		new_data_fish.set_value(0)
+		
+	for i in range(0, fca[1]):
+		var new_data_fish = fish_of_data_scene.instantiate() as Node2D
+		new_data_fish.set_limits(0, 950)
+		new_data_fish.add_speed(randf_range(-50, 26.0))
+		new_data_fish.position = Vector2(randf_range(x_limits.x, x_limits.y), row_2.position.y)
+		row_2.add_child(new_data_fish)
+		var dir = randi_range(0,1)
+		if dir == 0:
+			dir = -1
+		new_data_fish.set_dir(dir)
+		new_data_fish.set_color(1)
+		new_data_fish.position.y += randf_range(-25.0, 25.0)
+		new_data_fish.set_value(1)
+	
+	for i in range(0, fca[2]):
+		var new_data_fish = fish_of_data_scene.instantiate() as Node2D
+		new_data_fish.set_limits(0, 950)
+		new_data_fish.add_speed(randf_range(-50, 8.0))
+		new_data_fish.position = Vector2(randf_range(x_limits.x, x_limits.y),row_3.position.y)
+		row_2.add_child(new_data_fish)
+		var dir = randi_range(0,1)
+		if dir == 0:
+			dir = -1
+		new_data_fish.set_dir(dir)
+		new_data_fish.set_color(2)
+		new_data_fish.position.y += randf_range(-25.0, 25.0)
+		new_data_fish.set_value(2)
+	
+	for i in range(0, fca[3]):
+		var new_data_fish = fish_of_data_scene.instantiate() as Node2D
+		new_data_fish.set_limits(0, 950)
+		new_data_fish.add_speed(randf_range(-50, 0.0))
+		new_data_fish.position = Vector2(randf_range(x_limits.x, x_limits.y),row_4.position.y)
+		row_2.add_child(new_data_fish)
+		var dir = randi_range(0,1)
+		if dir == 0:
+			dir = -1
+		new_data_fish.set_dir(dir)
+		new_data_fish.set_color(3)
+		new_data_fish.position.y += randf_range(-25.0, 25.0)
+		new_data_fish.set_value(3)
+		
+	for i in range(0, fca[3]):
+		var new_data_fish = fish_of_data_scene.instantiate() as Node2D
+		new_data_fish.set_limits(0, 950)
+		new_data_fish.add_speed(randf_range(-50, -40))
+		new_data_fish.position = Vector2(randf_range(x_limits.x, x_limits.y),row_5.position.y)
+		row_2.add_child(new_data_fish)
+		var dir = randi_range(0,1)
+		if dir == 0:
+			dir = -1
+		new_data_fish.set_dir(dir)
+		new_data_fish.set_color(4)
+		new_data_fish.position.y += randf_range(-10.0, 10.0)
+		new_data_fish.scale = Vector2(1.5, 1.5)
+		new_data_fish.set_value(4)
+
 func _process(_delta: float) -> void:
-	if !do_once:
-		rod.set_limit(520.0)
-		rod.set_horizontal_limits(0.0, 950.0)
-		row_1_fish_count = randi_range(7,12)
-		row_2_fish_count = randi_range(6,10)
-		row_3_fish_count = randi_range(2,4)
-		row_4_fish_count = randi_range(1,3)
-		row_5_fish_count = 1
-		fca = [row_1_fish_count, row_2_fish_count, row_3_fish_count, row_4_fish_count, row_5_fish_count]
-		#print(fca)
-		do_once = 1
-		for i in range(0, fca[0]):
-			var new_data_fish = fish_of_data_scene.instantiate() as Node2D
-			new_data_fish.set_limits(0.0, 950.0)
-			new_data_fish.add_speed(randf_range(-50, 50.0))
-			new_data_fish.global_position = Vector2(randf_range(0.0,1152.0), row_1.global_position.y)
-			row_1.add_child(new_data_fish)
-			var dir = randi_range(0,1)
-			if dir == 0:
-				dir = -1
-			new_data_fish.set_dir(dir)
-			new_data_fish.set_color(0)
-			new_data_fish.global_position.y += randf_range(-25.0, 25.0)
-			new_data_fish.set_value(0)
-			
-		for i in range(0, fca[1]):
-			var new_data_fish = fish_of_data_scene.instantiate() as Node2D
-			new_data_fish.set_limits(0, 950)
-			new_data_fish.add_speed(randf_range(-50, 26.0))
-			new_data_fish.global_position = Vector2(randf_range(0.0,1152.0), row_2.global_position.y)
-			row_2.add_child(new_data_fish)
-			var dir = randi_range(0,1)
-			if dir == 0:
-				dir = -1
-			new_data_fish.set_dir(dir)
-			new_data_fish.set_color(1)
-			new_data_fish.global_position.y += randf_range(-25.0, 25.0)
-			new_data_fish.set_value(1)
-		
-		for i in range(0, fca[2]):
-			var new_data_fish = fish_of_data_scene.instantiate() as Node2D
-			new_data_fish.set_limits(0, 950)
-			new_data_fish.add_speed(randf_range(-50, 8.0))
-			new_data_fish.global_position = Vector2(randf_range(0.0,1152.0),row_3.global_position.y)
-			row_2.add_child(new_data_fish)
-			var dir = randi_range(0,1)
-			if dir == 0:
-				dir = -1
-			new_data_fish.set_dir(dir)
-			new_data_fish.set_color(2)
-			new_data_fish.global_position.y += randf_range(-25.0, 25.0)
-			new_data_fish.set_value(2)
-		
-		for i in range(0, fca[3]):
-			var new_data_fish = fish_of_data_scene.instantiate() as Node2D
-			new_data_fish.set_limits(0, 950)
-			new_data_fish.add_speed(randf_range(-50, 0.0))
-			new_data_fish.global_position = Vector2(randf_range(0.0,1152.0),row_4.global_position.y)
-			row_2.add_child(new_data_fish)
-			var dir = randi_range(0,1)
-			if dir == 0:
-				dir = -1
-			new_data_fish.set_dir(dir)
-			new_data_fish.set_color(3)
-			new_data_fish.global_position.y += randf_range(-25.0, 25.0)
-			new_data_fish.set_value(3)
-			
-		for i in range(0, fca[3]):
-			var new_data_fish = fish_of_data_scene.instantiate() as Node2D
-			new_data_fish.set_limits(0, 950)
-			new_data_fish.add_speed(randf_range(-50, -40))
-			new_data_fish.global_position = Vector2(randf_range(0.0,1152.0),row_5.global_position.y)
-			row_2.add_child(new_data_fish)
-			var dir = randi_range(0,1)
-			if dir == 0:
-				dir = -1
-			new_data_fish.set_dir(dir)
-			new_data_fish.set_color(4)
-			new_data_fish.global_position.y += randf_range(-10.0, 10.0)
-			new_data_fish.scale = Vector2(1.5, 1.5)
-			new_data_fish.set_value(4)
 	
 	if !stop_all:
 		for row in all_rows:
