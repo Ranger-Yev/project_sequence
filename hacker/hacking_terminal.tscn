@@ -39,6 +39,16 @@ position = Vector2(4.5, 4.5)
 shape = SubResource("RectangleShape2D_s37yc")
 
 [node name="current_mg" type="Node2D" parent="." unique_id=391346789]
+position = Vector2(982, 0)
+
+[node name="mg_camera" type="Camera2D" parent="current_mg" unique_id=1533082634]
+enabled = false
+
+[node name="mg_begin" type="Marker2D" parent="current_mg" unique_id=1776352851]
+position = Vector2(-576, -324)
+
+[node name="mg_end" type="Marker2D" parent="current_mg" unique_id=1950917481]
+position = Vector2(576, 324)
 
 [connection signal="timeout" from="hacker_spawn_timer" to="." method="_on_hacker_spawn_timer_timeout"]
 [connection signal="timeout" from="test_switcher" to="." method="_on_test_switcher_timeout"]

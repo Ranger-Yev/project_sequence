@@ -1,5 +1,15 @@
 extends Node2D
 
+<<<<<<< HEAD
+=======
+@export var debug_prints = true
+
+@onready var Threat_Move_Timer = $"ThreatMoveTimer"
+var chance_of_moving = 10
+var room_progress = 0
+var old_number
+var is_night_survived = false
+>>>>>>> 7b8e49a610fce11ffa2e130f85853e1adf65d365
 @onready var hacking_terminal = $hacking_terminal
 @onready var main_office = $main_office
 @onready var zero_the_camera_threat = $"Open Cams/0"

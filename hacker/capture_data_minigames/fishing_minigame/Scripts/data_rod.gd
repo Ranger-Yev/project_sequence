@@ -6,6 +6,7 @@ extends Node2D
 @export var vert_speed: float = 450.0
 
 var y_axis_positive_limit = 620.0
+var y_axis_negative_limit = 0.0
 var vert_dir = 0
 var dir = 0
 var movement_disabled = false
@@ -22,8 +23,8 @@ func _process(delta: float) -> void:
 		vert_dir = 1
 	if itself.global_position.y > y_axis_positive_limit:
 		vert_dir = -1
-	elif itself.global_position.y == 17 or itself.global_position.y < 16:
-		itself.global_position.y = 16
+	elif itself.global_position.y < y_axis_negative_limit:
+		itself.global_position.y = y_axis_negative_limit
 		vert_dir = 0
 	
 	if dir == 1 and itself.global_position.x > positive_limit:
@@ -33,8 +34,9 @@ func _process(delta: float) -> void:
 	itself.global_position.y += vert_dir * vert_speed * delta
 	itself.global_position.x += dir * speed * delta
 
-func set_limit(new_limit: float) -> void:
-	y_axis_positive_limit = new_limit
+func set_limit(new_negative_limit: float, new_positive_limit: float) -> void:
+	y_axis_negative_limit = new_negative_limit
+	y_axis_positive_limit = new_positive_limit
 
 func set_horizontal_limits(new_negative_limit: float, new_positive_limit: float) -> void:
 	negative_limit = new_negative_limit
