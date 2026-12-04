@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dgbifwr0c2qmq" path="res://main_office.tscn" id="2_nvqw7"]
 [ext_resource type="PackedScene" uid="uid://dhpafu1iu5a6a" path="res://cams.tscn" id="3_ehmcx"]
 [ext_resource type="PackedScene" uid="uid://cokatdy3b2lyp" path="res://hacker/hacking_terminal.tscn" id="4_4xpnr"]
+[ext_resource type="PackedScene" uid="uid://xi5jlofh828r" path="res://game_over.tscn" id="5_4xpnr"]
 
 [sub_resource type="Animation" id="Animation_ehmcx"]
 resource_name = "JUMPSCARE!!!"
@@ -44,6 +45,9 @@ libraries/ = SubResource("AnimationLibrary_4n1vy")
 [node name="EnemyMoveTimer" type="Timer" parent="." unique_id=1701031655]
 wait_time = 3.0
 one_shot = true
+
+[node name="GameOver&YouWin" parent="." unique_id=574797341 instance=ExtResource("5_4xpnr")]
+position = Vector2(637, 2507)
 
 [connection signal="timeout" from="Night Timer" to="." method="_on_night_timer_timeout"]
 [connection signal="timeout" from="ThreatMoveTimer" to="." method="_on_threat_move_timer_timeout"]

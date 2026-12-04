@@ -1,22 +1,28 @@
 extends Node2D
 
-@onready var Threat_Move_Timer = $"ThreatMoveTimer"
-var chance_of_moving = 10
-var room_progress = 0
-var old_number
-var is_night_survived = false
 @onready var hacking_terminal = $hacking_terminal
+@onready var main_office = $main_office
 @onready var zero_the_camera_threat = $"Open Cams/0"
 @onready var zero_at_your_door = $"main_office/Zero"
 @onready var night_timer = $"Night Timer"
 @onready var enemy_move_timer = $EnemyMoveTimer
-
+@onready var Threat_Move_Timer = $"ThreatMoveTimer"
+@onready var win_or_loose = $"GameOver&YouWin"
+var chance_of_moving = 10
+var room_progress = 13
+var old_number
 var systems_running = 0 # number of systems currently running - for the surge/brown out feature
+var is_night_survived = false
 var game_over = false
 var run_once = false
 var can_enemy_move = false
 
 func _process(_delta: float) -> void:
+	print("MAIN OFFICE -> ", main_office.cam.enabled)
+	print("TERMINAL -> ", main_office.terminal_cam.enabled)
+	print("CAMS -> ", main_office.open_cams_cam.enabled)
+	if room_progress == 15:
+		zero_at_your_door.visible = true
 	if game_over:
 		get_tree().change_scene_to_file("res://game_over.tscn")
 		
@@ -140,13 +146,14 @@ func _process(_delta: float) -> void:
 			if randi_range(0,100) <= 10:
 				room_progress = 15
 				can_enemy_move = false
-			zero_at_your_door.visible = true
 	if room_progress == 15:
 		if not can_enemy_move:
 			if enemy_move_timer.is_stopped():
 				enemy_move_timer.start()
 		if can_enemy_move:
-			if randi_range(0,100) <= 10:
+			if main_office.door_closed[0] == true: # if the left door is closed
+				print("it should happen now")
+			elif randi_range(0,0) <= 10:
 				game_over = true
 	if room_progress != old_number:
 		if room_progress == 0:
@@ -185,7 +192,7 @@ func _process(_delta: float) -> void:
 				#send to gameover scene
 
 func _on_night_timer_timeout() -> void:
-	is_night_survived = true
+	win_or_loose.visible = true
 	
 func _on_threat_move_timer_timeout() -> void:
 	old_number = room_progress

@@ -94,11 +94,6 @@ scale = Vector2(0.41550004, 0.3955)
 energy = 300.0
 texture = SubResource("GradientTexture2D_42brd")
 
-[node name="CamButton" type="Sprite2D" parent="." unique_id=1560244763]
-position = Vector2(575, 598)
-rotation = -3.1415925
-texture = ExtResource("3_2xuvg")
-
 [node name="hacking_terminal_button" type="Sprite2D" parent="." unique_id=700191336]
 position = Vector2(18, 584)
 rotation = 1.5707964
@@ -142,6 +137,11 @@ shape = SubResource("RectangleShape2D_42brd")
 
 [node name="camera_center" type="Marker2D" parent="Camera2D" unique_id=16312020]
 position = Vector2(384, 324)
+
+[node name="CamButton" type="Sprite2D" parent="Camera2D" unique_id=1560244763]
+position = Vector2(356, 598)
+rotation = -3.1415925
+texture = ExtResource("3_2xuvg")
 
 [node name="right_door_handle" type="Area2D" parent="." unique_id=211147559]
 position = Vector2(803, 324)
