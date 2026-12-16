@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://cukcbwpqlxifd"]
 
 [ext_resource type="Script" uid="uid://dsfwqj35e8g2h" path="res://hacking_terminal/scripts/hacking_terminal.gd" id="1_nov1a"]
+[ext_resource type="Texture2D" uid="uid://dfjeeeu45xv0h" path="res://hacking_terminal/haxor_terminal.png" id="2_bpjxd"]
 
 [node name="hacking_terminal" type="Node2D" unique_id=742203781]
 script = ExtResource("1_nov1a")
 
 [node name="hackers" type="Node2D" parent="." unique_id=916107691]
+
+[node name="HaxorTerminal" type="Sprite2D" parent="." unique_id=273268687]
+position = Vector2(320, 180)
+texture = ExtResource("2_bpjxd")
