@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cu78befuc7snx"]
+
+[ext_resource type="Script" uid="uid://2n464cc3v4ou" path="res://main_office.gd" id="1_ia7or"]
+[ext_resource type="Texture2D" uid="uid://beuo5p56br811" path="res://Art/arrow.png" id="2_2xuvg"]
+
+[node name="main_office" type="Node2D" unique_id=1244399363]
+script = ExtResource("1_ia7or")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1141808047]
+anchor_mode = 0
+
+[node name="left_button" type="Button" parent="." unique_id=2109028023]
+offset_left = 60.0
+offset_top = 324.0
+offset_right = 100.0
+offset_bottom = 364.0
+rotation = -3.1415927
+scale = Vector2(2, 2)
+pivot_offset = Vector2(20, 20)
+icon = ExtResource("2_2xuvg")
+
+[node name="right_button" type="Button" parent="." unique_id=1847316989]
+offset_left = 1053.0
+offset_top = 324.0
+offset_right = 1093.0
+offset_bottom = 364.0
+scale = Vector2(2, 2)
+pivot_offset = Vector2(20.733334, 20.577778)
+icon = ExtResource("2_2xuvg")
+
+[connection signal="pressed" from="left_button" to="." method="_on_left_button_pressed"]
+[connection signal="pressed" from="right_button" to="." method="_on_right_button_pressed"]
