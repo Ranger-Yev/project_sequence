@@ -1,5 +1,6 @@
 extends AnimatedSprite2D
 @onready var itself = $"."
+var am_clicked = false
 
 func set_color(c: Color):
 	itself.modulate = c

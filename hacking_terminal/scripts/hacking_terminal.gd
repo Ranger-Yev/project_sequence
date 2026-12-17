@@ -21,7 +21,7 @@ extends Node2D
 
 # terminal variables
 var ter_text_color =  Color(1.0, 0.718, 0.0, 1.0)
-var ter_std_interface = "yevhenii@yevhenii-B550-EAGLE-WIFI6:~$" # terminal standard interface
+var ter_std_interface = "yevhenii@yevhenii-B550-EAGLE-WIFI6:~$ " # terminal standard interface
 var ter_picker = false # bool to pick between mini-game and status screens. FALSE (default) == status, TRUE == mini-game picker
 var ter_out = "" # output to terminal
 
@@ -45,12 +45,13 @@ func _process(_delta: float) -> void:
 
 # MINI-GAMES side of the code
 func mg_process() -> void:
-	if Input.is_action_just_pressed("up"): 
+	if Input.is_action_just_pressed("up"): # toggle for ter_picker
 		if ter_picker:
 			ter_picker = false
 			return
 		ter_picker = true
-		
+	if ter_picker: # selector-pointer thing
+		pass
 
 # HACKERS side of the code
 func hacker_process() -> void: #getting more hackers + running other functions to let data be modified
@@ -81,14 +82,14 @@ func data_modification() -> void: # loss of data
 # WRITING to screen side of the code
 func writer_process() -> void:
 	text_engine.clear_all_loaded() # queue_frees() all letters onscreen/in text engine
-	ter_out = "&ter_std_interface"
+	ter_out = "&" + ter_std_interface
 	if !ter_picker:
-		ter_out += " ./status.sh&     data left -> " + str(data) + "&     confirmed network breaches -> " + str(num_of_hackers)
+		ter_out += "./status.sh&     data left -> " + str(data) + "&     confirmed network breaches -> " + str(num_of_hackers)
 		ter_out += "&     Press the 'up arrow' key to switch to mini-game game select screen..."
 	else:
-		ter_out += " ./security.sh &   REMOVE BREACHES" + "&     FIND THEM&" + "     placeholder&" + "     placeholder&" + "   GET THE DATA BACK&     FIREWALL&" + "     FISH THE DATA&" + "     placeholder& " 
+		ter_out += "./security.sh&   REMOVE BREACHES" + "&     FIND THEM&" + "     placeholder&" + "     placeholder&" + "   GET THE DATA BACK&     FIREWALL&" + "     FISH THE DATA&" + "     placeholder& " 
 	# 0 for tink, 1 for prog | string to convert to letters on screen | text scale multi | start position | color
-	text_engine.write(1, ter_out, 0.0625, sot, ter_text_color)	
+	text_engine.write(1, ter_out, 0.0625, sot, ter_text_color)
 
 # MATH side of the code
 func round_to_dec(num, digit: int):

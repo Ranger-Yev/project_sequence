@@ -7,7 +7,6 @@
 
 [node name="hacking_terminal" type="Node2D" unique_id=742203781]
 script = ExtResource("1_nov1a")
-debug_mode = true
 
 [node name="haxor_terminal" type="Sprite2D" parent="." unique_id=273268687]
 position = Vector2(320, 180)
