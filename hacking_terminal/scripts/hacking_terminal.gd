@@ -13,11 +13,17 @@ extends Node2D
 @onready var data_loss_cd = $hackers/data_loss_cool_down
 @onready var hacker_windup = $hackers/hacker_windup # amount of windup before threts become active
 @onready var ter_cam = $terminal_cam
+@onready var mg = $mini_games
 @onready var mg_cam = $mini_games/mg_camera
 @onready var cur_mg = $mini_games/cur_game
+@onready var letters = $text_engine/letters
+var chevron: AnimatedSprite2D
 
 # globals
 @export var difficulty: int = 1 # out of x
+var chevron_selector_positions = [Vector2(110.0, 95.0), Vector2(110.0, 85.0), Vector2(110.0, 75.0), Vector2(110.0, 55.0), Vector2(110.0, 45.0), Vector2(110.0, 35.0)]
+var has_chevron = false
+var chevron_at_index = -1
 
 # terminal variables
 var ter_text_color =  Color(1.0, 0.718, 0.0, 1.0)
@@ -34,6 +40,12 @@ var ter_out = "" # output to terminal
 @export var hacker_modfier = 0.8
 
 func _process(_delta: float) -> void:
+	if !has_chevron:
+		text_engine.write(1, "<", 0.0625, Vector2(0,0), ter_text_color)
+		letters.get_child(0).reparent(mg)
+		has_chevron = true
+		mg.get_child(-1).position = Vector2(-12, -12)
+		chevron = mg.get_child(-1)
 	if debug_mode and !hacker_windup.is_stopped(): print(hacker_windup.time_left)
 	if hacker_windup.is_stopped() and data_loss_cd.is_stopped() and debug_mode:
 		print("number of hackers!!! ", num_of_hackers)
@@ -50,8 +62,14 @@ func mg_process() -> void:
 			ter_picker = false
 			return
 		ter_picker = true
-	if ter_picker: # selector-pointer thing
-		pass
+	# selector-pointer thing
+	if ter_picker: # moving the pointer
+		if chevron_at_index != -1:
+			chevron.global_position = chevron_selector_positions[chevron_at_index]
+			if Input.is_action_just_pressed("click") or Input.is_action_just_pressed("enter"):
+				print(chevron_at_index)
+		else:
+			chevron.position = Vector2(-12, -12)
 
 # HACKERS side of the code
 func hacker_process() -> void: #getting more hackers + running other functions to let data be modified
@@ -87,10 +105,29 @@ func writer_process() -> void:
 		ter_out += "./status.sh&     data left -> " + str(data) + "&     confirmed network breaches -> " + str(num_of_hackers)
 		ter_out += "&     Press the 'up arrow' key to switch to mini-game game select screen..."
 	else:
-		ter_out += "./security.sh&   REMOVE BREACHES" + "&     FIND THEM&" + "     placeholder&" + "     placeholder&" + "   GET THE DATA BACK&     FIREWALL&" + "     FISH THE DATA&" + "     placeholder& " 
+		ter_out += "./security.sh&   REMOVE BREACHES" + "&     FIND THEM&" + "     placeholder&" + "     placeholder&" + "   GET THE DATA BACK&     FIREWALL&" + "     FISH THE DATA&" + "     placeholder&" 
 	# 0 for tink, 1 for prog | string to convert to letters on screen | text scale multi | start position | color
+	#print(ter_out)
 	text_engine.write(1, ter_out, 0.0625, sot, ter_text_color)
 
 # MATH side of the code
 func round_to_dec(num, digit: int):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
+
+func _on_kill_hackers_1_area_mouse_entered() -> void:
+	chevron_at_index = 5
+
+func _on_kill_hackers_2_area_mouse_entered() -> void:
+	chevron_at_index = 4
+
+func _on_kill_hackers_3_area_mouse_entered() -> void:
+	chevron_at_index = 3
+
+func _on_get_data_1_area_mouse_entered() -> void:
+	chevron_at_index = 2
+
+func _on_get_data_2_area_mouse_entered() -> void:
+	chevron_at_index = 1
+
+func _on_get_data_3_area_mouse_entered() -> void:
+	chevron_at_index = 0
