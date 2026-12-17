@@ -28,5 +28,11 @@ scale = Vector2(2, 2)
 pivot_offset = Vector2(20.733334, 20.577778)
 icon = ExtResource("2_2xuvg")
 
+[node name="Button" type="Button" parent="." unique_id=371794695]
+offset_left = 425.0
+offset_top = 559.0
+offset_right = 725.0
+offset_bottom = 639.0
+
 [connection signal="pressed" from="left_button" to="." method="_on_left_button_pressed"]
 [connection signal="pressed" from="right_button" to="." method="_on_right_button_pressed"]
