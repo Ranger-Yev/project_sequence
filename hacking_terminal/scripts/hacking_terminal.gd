@@ -25,7 +25,7 @@ var ter_out = "" # output to terminal
 @export var num_of_hackers: int
 @export var data: float = 100.0
 @export var data_loss_percentage = 0.01
-@export var hacker_modfier = 0.6
+@export var hacker_modfier = 0.8
 
 func _process(_delta: float) -> void:
 	if debug_mode and !night_start_windup.is_stopped(): print(night_start_windup.time_left)
@@ -42,7 +42,7 @@ func _process(_delta: float) -> void:
 
 # HACKERS side of the code
 func hacker_process() -> void: #getting more hackers + running other functions to let data be modified
-	if hst.is_stopped(): 
+	if hst.is_stopped() and num_of_hackers < 4: 
 		if num_of_hackers == 0: 
 			hst.start(hst_single_time) 
 			var r = randi_range(1,100)
@@ -64,7 +64,7 @@ func data_modification() -> void: # loss of data
 	if num_of_hackers == 0: data_loss = 0
 	data_loss = round_to_dec(data_loss, 2)
 	data -= data_loss
-	if debug_mode: print("data los >>>", data_loss)
+	if debug_mode: print("data los >>> ", data_loss)
 
 func round_to_dec(num, digit: int):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
