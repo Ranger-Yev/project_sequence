@@ -1,8 +1,37 @@
 [gd_scene format=3 uid="uid://cukcbwpqlxifd"]
 
 [ext_resource type="Script" uid="uid://dsfwqj35e8g2h" path="res://hacking_terminal/scripts/hacking_terminal.gd" id="1_nov1a"]
+[ext_resource type="PackedScene" uid="uid://5nbysowujrgb" path="res://text_engine/text_engine.tscn" id="2_6wviu"]
+[ext_resource type="Texture2D" uid="uid://dfjeeeu45xv0h" path="res://hacking_terminal/haxor_terminal.png" id="2_bpjxd"]
+[ext_resource type="Script" uid="uid://ccftwm3t7mqf6" path="res://hacking_terminal/scripts/terminal_cam.gd" id="2_e3pkq"]
 
 [node name="hacking_terminal" type="Node2D" unique_id=742203781]
 script = ExtResource("1_nov1a")
+debug_mode = true
+
+[node name="haxor_terminal" type="Sprite2D" parent="." unique_id=273268687]
+position = Vector2(320, 180)
+texture = ExtResource("2_bpjxd")
+
+[node name="text_engine" parent="." unique_id=944283554 instance=ExtResource("2_6wviu")]
 
 [node name="hackers" type="Node2D" parent="." unique_id=916107691]
+
+[node name="hacker_spawn_timer" type="Timer" parent="hackers" unique_id=1924814248]
+one_shot = true
+
+[node name="data_loss_cool_down" type="Timer" parent="hackers" unique_id=652516330]
+wait_time = 3.0
+one_shot = true
+
+[node name="night_start_windup" type="Timer" parent="hackers" unique_id=17186321]
+one_shot = true
+autostart = true
+
+[node name="start_of_text" type="Marker2D" parent="." unique_id=1156200421]
+position = Vector2(0, 10)
+
+[node name="terminal_cam" type="Camera2D" parent="." unique_id=1867869370]
+position = Vector2(320, 180)
+zoom = Vector2(1.8, 1.8)
+script = ExtResource("2_e3pkq")
