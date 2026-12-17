@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cncxwq5442t2f"
-path="res://.godot/imported/ad_1.png-e7f4498396e9a747aac6cb340f0478bd.ctex"
+uid="uid://dfjeeeu45xv0h"
+path="res://.godot/imported/haxor_terminal.png-daa6e949186d4cc156a20fa1534f6bf2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://hacking_terminal/ad_1.png"
-dest_files=["res://.godot/imported/ad_1.png-e7f4498396e9a747aac6cb340f0478bd.ctex"]
+source_file="res://hacking_terminal/art/haxor_terminal.png"
+dest_files=["res://.godot/imported/haxor_terminal.png-daa6e949186d4cc156a20fa1534f6bf2.ctex"]
 
 [params]
 

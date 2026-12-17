@@ -7,7 +7,7 @@ var cur_zoom = Vector2(1.921,1.8)
 
 func _process(delta: float) -> void:
 	if debug_mode:
-		var dir = Input.get_vector("left", "right", "up", "down")
+		var dir = Input.get_vector("a", "d", "w", "s")
 		itself.global_position += SPEED * dir * delta
 		
 		if Input.is_action_just_pressed("scroll_up") and not cur_zoom > Vector2(5.5,5.5):

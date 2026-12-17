@@ -2,7 +2,6 @@ extends Node2D
 
 # debug mode variables
 @export var debug_mode = false
-var do_once = false
 
 # node-based variables
 @onready var itself = $"."
@@ -12,11 +11,18 @@ var do_once = false
 @onready var text_engine = $text_engine
 @onready var hst = $hackers/hacker_spawn_timer # hacker spawn timer
 @onready var data_loss_cd = $hackers/data_loss_cool_down
-@onready var night_start_windup = $hackers/night_start_windup # amount of windup before threts become active
+@onready var hacker_windup = $hackers/hacker_windup # amount of windup before threts become active
+@onready var ter_cam = $terminal_cam
+@onready var mg_cam = $mini_games/mg_camera
+@onready var cur_mg = $mini_games/cur_game
 
-# all terminal variables
+# globals
+@export var difficulty: int = 1 # out of x
+
+# terminal variables
 var ter_text_color =  Color(1.0, 0.718, 0.0, 1.0)
-var ter_std_interface = "yevhenii@yevhenii-B550-EAGLE-WIFI6:~$ " # terminal standard interface
+var ter_std_interface = "yevhenii@yevhenii-B550-EAGLE-WIFI6:~$" # terminal standard interface
+var ter_picker = false # bool to pick between mini-game and status screens. FALSE (default) == status, TRUE == mini-game picker
 var ter_out = "" # output to terminal
 
 # hacker variables
@@ -28,17 +34,23 @@ var ter_out = "" # output to terminal
 @export var hacker_modfier = 0.8
 
 func _process(_delta: float) -> void:
-	if debug_mode and !night_start_windup.is_stopped(): print(night_start_windup.time_left)
-	if night_start_windup.is_stopped() and data_loss_cd.is_stopped() and debug_mode:
+	if debug_mode and !hacker_windup.is_stopped(): print(hacker_windup.time_left)
+	if hacker_windup.is_stopped() and data_loss_cd.is_stopped() and debug_mode:
 		print("number of hackers!!! ", num_of_hackers)
 		print("data ", data)
-	text_engine.clear_all_loaded()
-	if night_start_windup.is_stopped():
-		if debug_mode and do_once: print("timer stopped"); do_once = true
-		hacker_process()
-	ter_out = ter_std_interface
-	# 0 for tink, 1 for prog | string to convert to letters on screen | text scale multi | start position | color
-	text_engine.write(1, ter_out, 0.0625, sot + Vector2(0,5), ter_text_color)
+	if hacker_windup.is_stopped(): # timer ran out
+		hacker_process() # handles hacker + data loss logic
+	mg_process() # handles all mini game stuff
+	writer_process() # writes to/updates the screen text every frame
+
+# MINI-GAMES side of the code
+func mg_process() -> void:
+	if Input.is_action_just_pressed("up"): 
+		if ter_picker:
+			ter_picker = false
+			return
+		ter_picker = true
+		
 
 # HACKERS side of the code
 func hacker_process() -> void: #getting more hackers + running other functions to let data be modified
@@ -66,5 +78,18 @@ func data_modification() -> void: # loss of data
 	data -= data_loss
 	if debug_mode: print("data los >>> ", data_loss)
 
+# WRITING to screen side of the code
+func writer_process() -> void:
+	text_engine.clear_all_loaded() # queue_frees() all letters onscreen/in text engine
+	ter_out = "&ter_std_interface"
+	if !ter_picker:
+		ter_out += " ./status.sh&     data left -> " + str(data) + "&     confirmed network breaches -> " + str(num_of_hackers)
+		ter_out += "&     Press the 'up arrow' key to switch to mini-game game select screen..."
+	else:
+		ter_out += " ./security.sh &   REMOVE BREACHES" + "&     FIND THEM&" + "     placeholder&" + "     placeholder&" + "   GET THE DATA BACK&     FIREWALL&" + "     FISH THE DATA&" + "     placeholder& " 
+	# 0 for tink, 1 for prog | string to convert to letters on screen | text scale multi | start position | color
+	text_engine.write(1, ter_out, 0.0625, sot, ter_text_color)	
+
+# MATH side of the code
 func round_to_dec(num, digit: int):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
