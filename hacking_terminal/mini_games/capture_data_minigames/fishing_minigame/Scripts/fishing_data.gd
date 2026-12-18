@@ -25,7 +25,7 @@ var row_4_fish_count: int = 0
 var row_5_fish_count: int = 0
 var fca = [] # fish count array
 
-var stop_all = false
+var game_end = false
 var value = 0
 
 func _ready() -> void:
@@ -117,7 +117,7 @@ func _ready() -> void:
 		new_data_fish.set_value(4)
 
 func _process(_delta: float) -> void:
-	if !stop_all:
+	if !game_end:
 		for row in all_rows:
 			for fish in row.get_children():
 				if fish.get_stop() == true:
@@ -125,7 +125,7 @@ func _process(_delta: float) -> void:
 						for fish2 in row2.get_children():
 							fish2.stop_this_fish()
 					value = rod.get_value_of_rod()
-					stop_all = true
+					game_end = true
 					#print(value)
 					#print(get_status())
 					#print("FISH STOP, ABORT ABORT ABORT")

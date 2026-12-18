@@ -31,3 +31,6 @@ func _on_controls_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+func round_to_dec(num, digit: int):
+	return round(num * pow(10.0, digit)) / pow(10.0, digit)

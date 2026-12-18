@@ -82,15 +82,25 @@ func mg_process() -> void:
 		if chevron_at_index != -1:
 			chevron.global_position = chevron_selector_positions[chevron_at_index]
 			if Input.is_action_just_pressed("click") or Input.is_action_just_pressed("enter") and cur_game.get_child_count() == 0:
-				print(chevron_at_index)
+				#print(chevron_at_index)
 				var game_to_play
 				if chevron_at_index == 0: # kh
 					game_to_play = mg_kh_array.pick_random()
-					return # gd
-				game_to_play = mg_gd_array.pick_random()
+				else: # gd
+					game_to_play = mg_gd_array.pick_random()
 				var new_mg = game_to_play.instantiate() as Node2D
 				cur_game.add_child(new_mg)
+				ter_cam.enabled = false
+				mg_cam.enabled = true
 		else: chevron.position = Vector2(-12, -12)
+
+func mg_monitor() -> void:
+	if cur_game.get_child_count() != 0:
+		var mg = cur_game.get_child(0)
+		if mg.end_game:
+			mg_cam.enabled = false
+			ter_cam.enabled = true
+			mg.queue_free()
 
 # HACKERS side of the code
 func hacker_process() -> void: #getting more hackers + running other functions to let data be modified
