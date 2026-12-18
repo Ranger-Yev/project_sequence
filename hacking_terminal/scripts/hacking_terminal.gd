@@ -17,13 +17,28 @@ extends Node2D
 @onready var mg_cam = $mini_games/mg_camera
 @onready var cur_mg = $mini_games/cur_game
 @onready var letters = $text_engine/letters
+@onready var cur_game = $mini_games/cur_game
 var chevron: AnimatedSprite2D
+
+# mg nodes
+# kill hax
+@onready var mg_find_hacker: PackedScene = preload("res://hacking_terminal/mini_games/kill_hackers_minigames/find_imposter/mg_find_imposter.tscn")
+@onready var mg_kh_ph1: PackedScene
+@onready var mg_kh_ph2: PackedScene
+
+# cap data
+@onready var mg_fish: PackedScene = preload("res://hacking_terminal/mini_games/capture_data_minigames/fishing_minigame/mg_fishing_data.tscn")
+@onready var mg_tetris: PackedScene = preload("res://hacking_terminal/mini_games/capture_data_minigames/tetris/tetris.tscn")
+@onready var mg_gd_ph1: PackedScene
+
+@onready var mg_kh_array = [mg_find_hacker]
+@onready var mg_gd_array = [mg_fish]
 
 # globals
 @export var difficulty: int = 1 # out of x
-var chevron_selector_positions = [Vector2(110.0, 95.0), Vector2(110.0, 85.0), Vector2(110.0, 75.0), Vector2(110.0, 55.0), Vector2(110.0, 45.0), Vector2(110.0, 35.0)]
+var chevron_selector_positions = [Vector2(128.0, 25.0), Vector2(128.0, 65.0)]
 var has_chevron = false
-var chevron_at_index = -1
+var chevron_at_index = -1 # 0 = kh, 1 = gd
 
 # terminal variables
 var ter_text_color =  Color(1.0, 0.718, 0.0, 1.0)
@@ -66,10 +81,16 @@ func mg_process() -> void:
 	if ter_picker: # moving the pointer
 		if chevron_at_index != -1:
 			chevron.global_position = chevron_selector_positions[chevron_at_index]
-			if Input.is_action_just_pressed("click") or Input.is_action_just_pressed("enter"):
+			if Input.is_action_just_pressed("click") or Input.is_action_just_pressed("enter") and cur_game.get_child_count() == 0:
 				print(chevron_at_index)
-		else:
-			chevron.position = Vector2(-12, -12)
+				var game_to_play
+				if chevron_at_index == 0: # kh
+					game_to_play = mg_kh_array.pick_random()
+					return # gd
+				game_to_play = mg_gd_array.pick_random()
+				var new_mg = game_to_play.instantiate() as Node2D
+				cur_game.add_child(new_mg)
+		else: chevron.position = Vector2(-12, -12)
 
 # HACKERS side of the code
 func hacker_process() -> void: #getting more hackers + running other functions to let data be modified
@@ -106,6 +127,7 @@ func writer_process() -> void:
 		ter_out += "&     Press the 'up arrow' key to switch to mini-game game select screen..."
 	else:
 		ter_out += "./security.sh&   REMOVE BREACHES" + "&     FIND THEM&" + "     placeholder&" + "     placeholder&" + "   GET THE DATA BACK&     FIREWALL&" + "     FISH THE DATA&" + "     placeholder&" 
+		ter_out += "&Click on one of the groups. One random mini-game will play. Win the game.&Press the 'up arrow' key to return to the status screen."
 	# 0 for tink, 1 for prog | string to convert to letters on screen | text scale multi | start position | color
 	#print(ter_out)
 	text_engine.write(1, ter_out, 0.0625, sot, ter_text_color)
@@ -115,19 +137,7 @@ func round_to_dec(num, digit: int):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
 
 func _on_kill_hackers_1_area_mouse_entered() -> void:
-	chevron_at_index = 5
-
-func _on_kill_hackers_2_area_mouse_entered() -> void:
-	chevron_at_index = 4
-
-func _on_kill_hackers_3_area_mouse_entered() -> void:
-	chevron_at_index = 3
+	chevron_at_index = 0
 
 func _on_get_data_1_area_mouse_entered() -> void:
-	chevron_at_index = 2
-
-func _on_get_data_2_area_mouse_entered() -> void:
 	chevron_at_index = 1
-
-func _on_get_data_3_area_mouse_entered() -> void:
-	chevron_at_index = 0

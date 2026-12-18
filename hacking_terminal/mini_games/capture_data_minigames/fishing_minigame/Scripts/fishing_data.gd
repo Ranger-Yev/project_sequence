@@ -9,7 +9,7 @@ extends Node2D
 @onready var row_5 = $rows/row_5
 @onready var rod = $data_rod
 
-var fish_of_data_scene: PackedScene = preload("res://hacker/capture_data_minigames/fishing_minigame/data_fish.tscn")
+var fish_of_data_scene: PackedScene = preload("res://hacking_terminal/mini_games/capture_data_minigames/fishing_minigame/data_fish.tscn")
 
 # 5 rows, each row has less 'fish' in descending order. 
 # 1/5 row = 30 - 35 fish

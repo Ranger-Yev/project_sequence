@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://baxv7ohd38smx"]
 
-[ext_resource type="Script" uid="uid://dx0134ioypjcy" path="res://hacker/capture_data_minigames/fishing_minigame/Scripts/fishing_data.gd" id="1_1dmx1"]
-[ext_resource type="PackedScene" uid="uid://dn8dtk246lnid" path="res://hacker/capture_data_minigames/fishing_minigame/data_rod.tscn" id="2_i4l1s"]
+[ext_resource type="Script" uid="uid://dx0134ioypjcy" path="res://hacking_terminal/mini_games/capture_data_minigames/fishing_minigame/Scripts/fishing_data.gd" id="1_1dmx1"]
+[ext_resource type="PackedScene" uid="uid://dn8dtk246lnid" path="res://hacking_terminal/mini_games/capture_data_minigames/fishing_minigame/data_rod.tscn" id="2_i4l1s"]
 
 [node name="Fishing_Data" type="Node2D" unique_id=1692740793]
 script = ExtResource("1_1dmx1")

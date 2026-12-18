@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var fimg_sprite_scene: PackedScene = preload("res://hacker/kill_hackers_minigames/find_imposter/fimg_sprite.tscn")
+@onready var fimg_sprite_scene: PackedScene = preload("res://hacking_terminal/mini_games/kill_hackers_minigames/find_imposter/fimg_sprite.tscn")
 @onready var all_fimg_sprites = $fimg_sprites_go_here
 var limits = [Vector2(-576.0, -324.0), Vector2(576.0, 324.0)]
 

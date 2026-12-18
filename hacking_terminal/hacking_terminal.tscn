@@ -44,39 +44,15 @@ autostart = true
 [node name="hitboxes" type="Node2D" parent="hackers" unique_id=1660538101]
 
 [node name="kill_hackers_1_area" type="Area2D" parent="hackers/hitboxes" unique_id=1702936417]
-position = Vector2(52, 35)
+position = Vector2(52, 25)
 
 [node name="hitbox" type="CollisionShape2D" parent="hackers/hitboxes/kill_hackers_1_area" unique_id=2019332044]
 shape = SubResource("RectangleShape2D_e3pkq")
 
-[node name="kill_hackers_2_area" type="Area2D" parent="hackers/hitboxes" unique_id=1664521928]
-position = Vector2(52, 45)
-
-[node name="hitbox" type="CollisionShape2D" parent="hackers/hitboxes/kill_hackers_2_area" unique_id=1711043386]
-shape = SubResource("RectangleShape2D_e3pkq")
-
-[node name="kill_hackers_3_area" type="Area2D" parent="hackers/hitboxes" unique_id=1309612174]
-position = Vector2(52, 55)
-
-[node name="hitbox" type="CollisionShape2D" parent="hackers/hitboxes/kill_hackers_3_area" unique_id=2095372697]
-shape = SubResource("RectangleShape2D_e3pkq")
-
 [node name="get_data_1_area" type="Area2D" parent="hackers/hitboxes" unique_id=1438259431]
-position = Vector2(52, 75)
+position = Vector2(52, 65)
 
 [node name="hitbox" type="CollisionShape2D" parent="hackers/hitboxes/get_data_1_area" unique_id=1513229694]
-shape = SubResource("RectangleShape2D_e3pkq")
-
-[node name="get_data_2_area" type="Area2D" parent="hackers/hitboxes" unique_id=1478836999]
-position = Vector2(52, 85)
-
-[node name="hitbox" type="CollisionShape2D" parent="hackers/hitboxes/get_data_2_area" unique_id=895372138]
-shape = SubResource("RectangleShape2D_e3pkq")
-
-[node name="get_data_3_area" type="Area2D" parent="hackers/hitboxes" unique_id=926884566]
-position = Vector2(52, 95)
-
-[node name="hitbox" type="CollisionShape2D" parent="hackers/hitboxes/get_data_3_area" unique_id=352708442]
 shape = SubResource("RectangleShape2D_e3pkq")
 
 [node name="start_of_text" type="Marker2D" parent="." unique_id=1156200421]
@@ -86,11 +62,10 @@ position = Vector2(0, 5)
 position = Vector2(320, 180)
 zoom = Vector2(1.8, 1.8)
 script = ExtResource("2_e3pkq")
-debug_mode = true
+
+[node name="haxor_terminal2" type="Sprite2D" parent="." unique_id=679616816]
+position = Vector2(1120, 180)
+texture = ExtResource("2_bpjxd")
 
 [connection signal="mouse_entered" from="hackers/hitboxes/kill_hackers_1_area" to="." method="_on_kill_hackers_1_area_mouse_entered"]
-[connection signal="mouse_entered" from="hackers/hitboxes/kill_hackers_2_area" to="." method="_on_kill_hackers_2_area_mouse_entered"]
-[connection signal="mouse_entered" from="hackers/hitboxes/kill_hackers_3_area" to="." method="_on_kill_hackers_3_area_mouse_entered"]
 [connection signal="mouse_entered" from="hackers/hitboxes/get_data_1_area" to="." method="_on_get_data_1_area_mouse_entered"]
-[connection signal="mouse_entered" from="hackers/hitboxes/get_data_2_area" to="." method="_on_get_data_2_area_mouse_entered"]
-[connection signal="mouse_entered" from="hackers/hitboxes/get_data_3_area" to="." method="_on_get_data_3_area_mouse_entered"]

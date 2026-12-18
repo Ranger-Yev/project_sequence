@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dr4ppd0bvotoc"]
 
-[ext_resource type="Script" uid="uid://hwcuch6a53oj" path="res://hacker/kill_hackers_minigames/find_imposter/Scripts/fimg_sprite.gd" id="1_0wo2a"]
+[ext_resource type="Script" uid="uid://hwcuch6a53oj" path="res://hacking_terminal/mini_games/kill_hackers_minigames/find_imposter/Scripts/fimg_sprite.gd" id="1_0wo2a"]
 [ext_resource type="Texture2D" uid="uid://cul8kjp32rhnw" path="res://Art/z_other/icon.svg" id="2_5j74b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5lc62"]

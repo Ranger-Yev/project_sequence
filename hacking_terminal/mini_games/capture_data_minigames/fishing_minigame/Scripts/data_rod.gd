@@ -16,10 +16,10 @@ var positive_limit = 0
 
 func _process(delta: float) -> void:
 	if !movement_disabled:
-		dir = Input.get_axis("Left", "Right")
+		dir = Input.get_axis("left", "right")
 	if vert_dir != 0:
 		dir = 0
-	if Input.is_action_just_pressed("Space") and vert_dir != -1 and !movement_disabled:
+	if Input.is_action_just_pressed("space") and vert_dir != -1 and !movement_disabled:
 		vert_dir = 1
 	if itself.global_position.y > y_axis_positive_limit:
 		vert_dir = -1

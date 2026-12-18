@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdq52mmiqbolh"
-path="res://.godot/imported/imposter_sprite.png-5c402e6509e636b431fd5ccec414ce44.ctex"
+uid="uid://bnc2t4dma1rog"
+path="res://.godot/imported/icon2.svg-173157cdc314ba134a9e616e6ad4b729.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/z_other/imposter_sprite.png"
-dest_files=["res://.godot/imported/imposter_sprite.png-5c402e6509e636b431fd5ccec414ce44.ctex"]
+source_file="res://hacking_terminal/mini_games/kill_hackers_minigames/find_imposter/art/icon2.svg"
+dest_files=["res://.godot/imported/icon2.svg-173157cdc314ba134a9e616e6ad4b729.ctex"]
 
 [params]
 
@@ -41,3 +41,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

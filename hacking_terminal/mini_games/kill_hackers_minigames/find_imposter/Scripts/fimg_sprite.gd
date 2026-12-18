@@ -1,7 +1,7 @@
 extends Node2D
 
-var not_imposter_texture: Texture2D = preload("res://Art/z_other/icon.svg")
-var imposter_texture: Texture2D = preload("res://Art/z_other/imposter_sprite.png")
+var not_imposter_texture: Texture2D = preload("res://hacking_terminal/mini_games/kill_hackers_minigames/find_imposter/art/icon2.svg")
+var imposter_texture: Texture2D = preload("res://hacking_terminal/mini_games/kill_hackers_minigames/find_imposter/art/imposter_sprite.png")
 
 @onready var itself = $"."
 @onready var sprite = $sprite
@@ -28,5 +28,5 @@ func set_imposter(is_impster: bool) -> void:
 
 
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event.is_action_pressed("Left Click"):
+	if event.is_action_pressed("click"):
 		clicked = true
