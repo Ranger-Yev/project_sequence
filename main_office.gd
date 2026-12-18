@@ -19,4 +19,6 @@ func _on_right_button_pressed() -> void:
 
 
 func _on_camera_button_pressed() -> void:
+	# disable current camera and switch camera to cameras camera by enableing camera
+	# camera poen sound
 	pass # Replace with function body.

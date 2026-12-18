@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://it4aqsetgnvf"]
+
+[ext_resource type="Script" uid="uid://cm4tsojcd2shl" path="res://camera_map_scene.gd" id="1_yjfk0"]
+[ext_resource type="Texture2D" uid="uid://ckhfvbygw7sbp" path="res://Art/map_1.png" id="2_chfmt"]
+[ext_resource type="Texture2D" uid="uid://cvh4cq4tyyrm4" path="res://Art/camera_orb.png" id="3_4msof"]
+[ext_resource type="Script" uid="uid://gg7n0rpluok2" path="res://select_orb.gd" id="4_chfmt"]
+
+[node name="camera_map_scene" type="Node2D" unique_id=1954361627]
+script = ExtResource("1_yjfk0")
+
+[node name="Map" type="Sprite2D" parent="." unique_id=1448640099]
+texture = ExtResource("2_chfmt")
+
+[node name="CameraOrb" type="Sprite2D" parent="." unique_id=914225174]
+position = Vector2(-275, 56)
+rotation = -0.7853982
+texture = ExtResource("3_4msof")
+
+[node name="Elevator_P" type="Marker2D" parent="." unique_id=1812188487]
+position = Vector2(-174, 106)
+
+[node name="Main_Entrance" type="Marker2D" parent="." unique_id=1337419658]
+position = Vector2(-188, 14)
+
+[node name="Main_Entrance_Hallway" type="Marker2D" parent="." unique_id=511210555]
+position = Vector2(-138, 14)
+
+[node name="Lobby" type="Marker2D" parent="." unique_id=1049707765]
+position = Vector2(-129, 19)
+
+[node name="Production" type="Marker2D" parent="." unique_id=1734611495]
+position = Vector2(-117, 128)
+
+[node name="Head_of_Production" type="Marker2D" parent="." unique_id=967203074]
+position = Vector2(-68, 128)
+
+[node name="Storage" type="Marker2D" parent="." unique_id=784952521]
+position = Vector2(-80, 104)
+
+[node name="Records" type="Marker2D" parent="." unique_id=65995687]
+position = Vector2(-54, 85)
+
+[node name="Head_of_Admin" type="Marker2D" parent="." unique_id=1631669449]
+position = Vector2(52, 104)
+
+[node name="Admin" type="Marker2D" parent="." unique_id=1594445235]
+position = Vector2(66, 87)
+
+[node name="Rec_Center_Left" type="Marker2D" parent="." unique_id=106451429]
+position = Vector2(-20, 10)
+
+[node name="Rec_Center_Right" type="Marker2D" parent="." unique_id=1808123175]
+position = Vector2(-16, 6)
+
+[node name="Elevator_D_Hallway" type="Marker2D" parent="." unique_id=1608196045]
+position = Vector2(-64, -65)
+
+[node name="Dorms" type="Marker2D" parent="." unique_id=800839219]
+position = Vector2(-43, -110)
+
+[node name="Laboratories" type="Marker2D" parent="." unique_id=613638704]
+position = Vector2(11, -95)
+
+[node name="Laboratories_colapsed" type="Marker2D" parent="." unique_id=1120592954]
+position = Vector2(100, -6)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1229989676]
+
+[node name="SelectOrb" type="Sprite2D" parent="." unique_id=848704704]
+modulate = Color(0, 18.892157, 0, 1)
+position = Vector2(162.99998, 86.99999)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_4msof")
+script = ExtResource("4_chfmt")
