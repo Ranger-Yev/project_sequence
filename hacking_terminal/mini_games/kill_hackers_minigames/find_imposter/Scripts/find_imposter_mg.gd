@@ -4,8 +4,8 @@ extends Node2D
 @onready var all_fimg_sprites = $fimg_sprites_go_here
 var limits = [Vector2(-576.0, -324.0), Vector2(576.0, 324.0)]
 
-@export var num_of_fimg_sprites = 5
-@export var num_of_fimg_imposters = 1
+@onready var num_of_fimg_sprites = 5
+@onready var num_of_fimg_imposters = 1
 
 @onready var text_engine = $"./../../../text_engine"
 
@@ -35,7 +35,6 @@ func _ready() -> void:
 				all_fimg_sprites.add_child(new_fimg_sprite)
 				new_fimg_sprite.position = mark.position
 				num_of_fimg_sprites -= 1
-	
 	var sprites_alr_used = []
 	while num_of_fimg_imposters > 0:
 		for sprite in all_fimg_sprites.get_children() :
@@ -44,6 +43,11 @@ func _ready() -> void:
 				sprites_alr_used.append(sprite.name)
 				sprite.set_imposter(1)
 				num_of_fimg_imposters -= 1
+	for sprite in all_fimg_sprites.get_children():
+		if sprite.is_imposter():
+			sprite.scale = Vector2(0.4, 0.4)
+		else:
+			sprite.scale = Vector2(2.0, 2.0)
 
 func _process(_delta: float) -> void:
 	if !game_end:

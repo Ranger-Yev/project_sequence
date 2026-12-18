@@ -15,7 +15,7 @@ extends Node2D
 @onready var ter_cam = $terminal_cam
 @onready var mg = $mini_games
 @onready var mg_cam = $mini_games/mg_camera
-@onready var cur_mg = $mini_games/cur_game
+@onready var cur_mg_parent = $mini_games/cur_game
 @onready var letters = $text_engine/letters
 @onready var cur_game = $mini_games/cur_game
 var chevron: AnimatedSprite2D
@@ -68,6 +68,7 @@ func _process(_delta: float) -> void:
 	if hacker_windup.is_stopped(): # timer ran out
 		hacker_process() # handles hacker + data loss logic
 	mg_process() # handles all mini game stuff
+	mg_monitor() # monitors the mini-games in order to delete uneeded nodes and get keep track of score
 	writer_process() # writes to/updates the screen text every frame
 
 # MINI-GAMES side of the code
@@ -78,7 +79,7 @@ func mg_process() -> void:
 			return
 		ter_picker = true
 	# selector-pointer thing
-	if ter_picker: # moving the pointer
+	if ter_cam.enabled and ter_picker: # moving the pointer
 		if chevron_at_index != -1:
 			chevron.global_position = chevron_selector_positions[chevron_at_index]
 			if Input.is_action_just_pressed("click") or Input.is_action_just_pressed("enter") and cur_game.get_child_count() == 0:
@@ -90,20 +91,28 @@ func mg_process() -> void:
 					game_to_play = mg_gd_array.pick_random()
 				var new_mg = game_to_play.instantiate() as Node2D
 				cur_game.add_child(new_mg)
+				new_mg.scale = Vector2(0.5, 0.5)
 				ter_cam.enabled = false
 				mg_cam.enabled = true
 		else: chevron.position = Vector2(-12, -12)
 
 func mg_monitor() -> void:
 	if cur_game.get_child_count() != 0:
-		var mg = cur_game.get_child(0)
-		if mg.end_game:
+		var cur_mg = cur_game.get_child(0)
+		if cur_mg.game_end:
 			mg_cam.enabled = false
 			ter_cam.enabled = true
-			mg.queue_free()
+			var mg_status = cur_mg.get_status()
+			if typeof(mg_status) == TYPE_BOOL and mg_status == true:
+				num_of_hackers -= 1
+			else:
+				data += mg_status
+			cur_mg.queue_free()
 
 # HACKERS side of the code
 func hacker_process() -> void: #getting more hackers + running other functions to let data be modified
+	if num_of_hackers < 0:
+		num_of_hackers = 0
 	if hst.is_stopped() and num_of_hackers < 4: 
 		if num_of_hackers == 0: 
 			hst.start(hst_single_time) 
@@ -120,6 +129,8 @@ func hacker_process() -> void: #getting more hackers + running other functions t
 		data_loss_cd.start()
 
 func data_modification() -> void: # loss of data
+	if data > 100.0:
+		data = 100.0
 	var data_loss: float
 	if num_of_hackers == 1: data_loss = num_of_hackers * (data * data_loss_percentage)
 	else: data_loss = (num_of_hackers * hacker_modfier) * (data * data_loss_percentage)
@@ -146,6 +157,7 @@ func writer_process() -> void:
 func round_to_dec(num, digit: int):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
 
+# SIGNALS side of the code
 func _on_kill_hackers_1_area_mouse_entered() -> void:
 	chevron_at_index = 0
 

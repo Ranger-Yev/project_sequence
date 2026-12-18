@@ -26,7 +26,6 @@ func set_imposter(is_impster: bool) -> void:
 		return
 	sprite.texture = not_imposter_texture
 
-
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("click"):
 		clicked = true

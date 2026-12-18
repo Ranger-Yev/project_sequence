@@ -4,6 +4,8 @@
 
 [node name="Find_Imposter_MG" type="Node2D" unique_id=818872972]
 script = ExtResource("1_mupho")
+num_of_fimg_sprites = null
+num_of_fimg_imposters = null
 
 [node name="spawn_markers" type="Node2D" parent="." unique_id=895157124]
 

@@ -26,8 +26,6 @@ func _on_controls_pressed() -> void:
 	if not controls_textbox.visible:
 		controls_textbox.visible = true
 	else: controls_textbox.visible = false
-	pass # Replace with function body.
-
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
