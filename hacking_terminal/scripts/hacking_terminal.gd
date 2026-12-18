@@ -73,6 +73,7 @@ func _process(_delta: float) -> void:
 
 # MINI-GAMES side of the code
 func mg_process() -> void:
+	chevron.position = Vector2(-12, -12)
 	if Input.is_action_just_pressed("up"): # toggle for ter_picker
 		if ter_picker:
 			ter_picker = false
@@ -94,7 +95,6 @@ func mg_process() -> void:
 				new_mg.scale = Vector2(0.5, 0.5)
 				ter_cam.enabled = false
 				mg_cam.enabled = true
-		else: chevron.position = Vector2(-12, -12)
 
 func mg_monitor() -> void:
 	if cur_game.get_child_count() != 0:
@@ -103,8 +103,9 @@ func mg_monitor() -> void:
 			mg_cam.enabled = false
 			ter_cam.enabled = true
 			var mg_status = cur_mg.get_status()
-			if typeof(mg_status) == TYPE_BOOL and mg_status == true:
-				num_of_hackers -= 1
+			if typeof(mg_status) == TYPE_BOOL:
+				if mg_status == true:
+					num_of_hackers -= 1
 			else:
 				data += mg_status
 			cur_mg.queue_free()

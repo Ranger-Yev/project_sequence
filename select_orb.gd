@@ -1,15 +1,18 @@
 extends Sprite2D
 @onready var selectorb = $"."
-@export var scale_range: int
+@export var circle_r: int
 @export var scale_rate: Vector2
 @export var scale_max: Vector2
 @export var scale_min: Vector2
 var mousepos
+var am_clicked = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	mousepos = get_local_mouse_position()
 	# if ((x-expression) and (y-expression)) and selectorb.scale < Vector2(1,1):
-	if ((mousepos.x < selectorb.position.x + scale_range and mousepos.x > selectorb.position.x - scale_range) and (mousepos.y < selectorb.position.y + 100 and mousepos.y > selectorb.position.y - 100)) and selectorb.scale < Vector2(1,1):
+	if (mousepos.x)**2 + (mousepos.y)**2 <= circle_r**2 and selectorb.scale < Vector2(1,1):
+		if Input.is_action_just_pressed("click"):
+			am_clicked = true
 		if selectorb.scale >= scale_max:
 			selectorb.scale = scale_max
 			return

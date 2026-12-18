@@ -13,87 +13,56 @@ texture = ExtResource("2_chfmt")
 
 [node name="CameraOrb" type="Sprite2D" parent="." unique_id=914225174]
 position = Vector2(-275, 56)
-rotation = -0.7853982
 texture = ExtResource("3_4msof")
 
-[node name="Elevator_P" type="Marker2D" parent="." unique_id=1812188487]
-position = Vector2(-174, 106)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1229989676]
 
-[node name="SelectOrb" parent="Elevator_P" unique_id=1879897239 instance=ExtResource("4_chfmt")]
+[node name="camera_locs" type="Node2D" parent="." unique_id=1124832341]
 
-[node name="Main_Entrance" type="Marker2D" parent="." unique_id=1337419658]
+[node name="main_entrance" parent="camera_locs" unique_id=1475436886 instance=ExtResource("4_chfmt")]
 position = Vector2(-195, 17)
 
-[node name="SelectOrb" parent="Main_Entrance" unique_id=1475436886 instance=ExtResource("4_chfmt")]
-
-[node name="Main_Entrance_Hallway" type="Marker2D" parent="." unique_id=511210555]
+[node name="main_entrance_hallway" parent="camera_locs" unique_id=1837464801 instance=ExtResource("4_chfmt")]
 position = Vector2(-142, 14)
 
-[node name="SelectOrb" parent="Main_Entrance_Hallway" unique_id=1837464801 instance=ExtResource("4_chfmt")]
-
-[node name="Lobby" type="Marker2D" parent="." unique_id=1049707765]
+[node name="lobby" parent="camera_locs" unique_id=697577584 instance=ExtResource("4_chfmt")]
 position = Vector2(-125, 19)
 
-[node name="SelectOrb" parent="Lobby" unique_id=697577584 instance=ExtResource("4_chfmt")]
-
-[node name="Production" type="Marker2D" parent="." unique_id=1734611495]
+[node name="production" parent="camera_locs" unique_id=928963908 instance=ExtResource("4_chfmt")]
 position = Vector2(-117, 128)
 
-[node name="SelectOrb" parent="Production" unique_id=928963908 instance=ExtResource("4_chfmt")]
-
-[node name="Head_of_Production" type="Marker2D" parent="." unique_id=967203074]
+[node name="head_of_production" parent="camera_locs" unique_id=614997016 instance=ExtResource("4_chfmt")]
 position = Vector2(-68, 128)
 
-[node name="SelectOrb" parent="Head_of_Production" unique_id=614997016 instance=ExtResource("4_chfmt")]
-
-[node name="Storage" type="Marker2D" parent="." unique_id=784952521]
+[node name="storage" parent="camera_locs" unique_id=1622225596 instance=ExtResource("4_chfmt")]
 position = Vector2(-80, 104)
 
-[node name="SelectOrb" parent="Storage" unique_id=1622225596 instance=ExtResource("4_chfmt")]
-
-[node name="Records" type="Marker2D" parent="." unique_id=65995687]
+[node name="records" parent="camera_locs" unique_id=2003638427 instance=ExtResource("4_chfmt")]
 position = Vector2(-54, 85)
 
-[node name="SelectOrb" parent="Records" unique_id=2003638427 instance=ExtResource("4_chfmt")]
-
-[node name="Head_of_Admin" type="Marker2D" parent="." unique_id=1631669449]
+[node name="head_of_admin" parent="camera_locs" unique_id=367465776 instance=ExtResource("4_chfmt")]
 position = Vector2(52, 104)
 
-[node name="SelectOrb" parent="Head_of_Admin" unique_id=367465776 instance=ExtResource("4_chfmt")]
+[node name="elevator_p" parent="camera_locs" unique_id=1879897239 instance=ExtResource("4_chfmt")]
+position = Vector2(-174, 106)
 
-[node name="Admin" type="Marker2D" parent="." unique_id=1594445235]
+[node name="admin" parent="camera_locs" unique_id=116768349 instance=ExtResource("4_chfmt")]
 position = Vector2(66, 87)
 
-[node name="SelectOrb" parent="Admin" unique_id=116768349 instance=ExtResource("4_chfmt")]
-
-[node name="Rec_Center_Left" type="Marker2D" parent="." unique_id=106451429]
+[node name="rec_center_left" parent="camera_locs" unique_id=1109583377 instance=ExtResource("4_chfmt")]
 position = Vector2(-24, 13)
 
-[node name="SelectOrb" parent="Rec_Center_Left" unique_id=1109583377 instance=ExtResource("4_chfmt")]
-
-[node name="Rec_Center_Right" type="Marker2D" parent="." unique_id=1808123175]
+[node name="rec_center_right" parent="camera_locs" unique_id=2012493531 instance=ExtResource("4_chfmt")]
 position = Vector2(-11, 2)
 
-[node name="SelectOrb" parent="Rec_Center_Right" unique_id=2012493531 instance=ExtResource("4_chfmt")]
-
-[node name="Elevator_D_Hallway" type="Marker2D" parent="." unique_id=1608196045]
+[node name="elevator_d_hallway" parent="camera_locs" unique_id=1668930016 instance=ExtResource("4_chfmt")]
 position = Vector2(-64, -65)
 
-[node name="SelectOrb" parent="Elevator_D_Hallway" unique_id=1668930016 instance=ExtResource("4_chfmt")]
-
-[node name="Dorms" type="Marker2D" parent="." unique_id=800839219]
+[node name="dorms" parent="camera_locs" unique_id=1629163294 instance=ExtResource("4_chfmt")]
 position = Vector2(-43, -110)
 
-[node name="SelectOrb" parent="Dorms" unique_id=1629163294 instance=ExtResource("4_chfmt")]
-
-[node name="Laboratories" type="Marker2D" parent="." unique_id=613638704]
+[node name="lab" parent="camera_locs" unique_id=1740458961 instance=ExtResource("4_chfmt")]
 position = Vector2(11, -95)
 
-[node name="SelectOrb" parent="Laboratories" unique_id=1740458961 instance=ExtResource("4_chfmt")]
-
-[node name="Laboratories_colapsed" type="Marker2D" parent="." unique_id=1120592954]
+[node name="lab_collapsed" parent="camera_locs" unique_id=10066310 instance=ExtResource("4_chfmt")]
 position = Vector2(100, -6)
-
-[node name="SelectOrb" parent="Laboratories_colapsed" unique_id=10066310 instance=ExtResource("4_chfmt")]
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1229989676]
